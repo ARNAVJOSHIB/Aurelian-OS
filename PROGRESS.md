@@ -77,14 +77,26 @@ See `decisions/adrs/ADR-004_Zero_Dependency_Node_Native_Runtime.md`.
 - [x] ARCH-000 Platform Architecture
 - [x] RFC-001 Cognitive Kernel
 - [x] RFC-002 Agency Engine
-- [x] RM-001 Kernel Runtime Model
-- [x] SDD-001 Kernel Design
-- [ ] Reconcile SDD-001 §4 with the implemented directory layout
-- [ ] Reconcile RM-001 §2 with the implemented `KernelState` union
-- [ ] ARCH-001 Data Architecture
+- [x] RM-001 Kernel Runtime Model *(v1.1 — reconciled)*
+- [x] SDD-001 Kernel Design *(v1.1 — reconciled)*
+- [x] Reconcile SDD-001 §4 with the implemented directory layout
+- [x] Reconcile RM-001 §2 with the implemented `KernelState` union
+- [x] RM-001 §8 added: a standing deviation table so spec/code drift is visible rather than silent
+- [ ] ARCH-001 Data Architecture *(gates Phase 5)*
 - [ ] ARCH-002 Observability Architecture
-- [ ] ADR-005 Engine base-class strategy
-- [ ] ONT-001 full ontological expansion (currently a stub)
+- [ ] ADR-005 Engine base-class strategy *(gates Phase 3)*
+- [ ] ONT-001 full ontological expansion (currently a stub; gates Phase 4/5 schema)
+
+**Divergences found while reconciling** *(all now tracked in RM-001 §8, resolution Phase 2)*
+
+Three independent definitions of the kernel lifecycle existed: RFC-001 §6, RM-001 §2, and the
+implemented `KernelState` union. RFC-001 governs, being Approved where RM-001 was Proposed.
+
+- [ ] `Validating` state required by RFC-001 §6 is absent; boot goes `Registering → Ready`
+- [ ] The six lifecycle events of RM-001 §5.1 are unimplemented; only `KernelStateChanged` is emitted
+- [ ] Illegal state transitions are not rejected; `shutdown()` sets state *before* stopping engines
+- [ ] `PauseKernel` / `ResumeKernel` absent, so the `Paused` state is unreachable
+- [ ] `SafeMode` is unreachable; boot failure throws instead of degrading
 
 ---
 
