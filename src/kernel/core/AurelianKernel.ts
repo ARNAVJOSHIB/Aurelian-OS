@@ -1,11 +1,11 @@
 // src/kernel/core/AurelianKernel.ts
 
-import * as crypto from 'crypto';
-import { Kernel, KernelState, CommandBus, QueryBus, EventBus, EngineRegistry, KernelMetrics, Command, CommandResult, Event, Query, QueryResult } from '../interfaces';
-import { LocalCommandBus } from '../command-bus/LocalCommandBus';
-import { LocalQueryBus } from '../query-bus/LocalQueryBus';
-import { LocalEventBus } from '../event-bus/LocalEventBus';
-import { LocalEngineRegistry } from '../registry/LocalEngineRegistry';
+import * as crypto from 'node:crypto';
+import type { Kernel, KernelState, CommandBus, QueryBus, EventBus, EngineRegistry, KernelMetrics } from '../interfaces/index.ts';
+import { LocalCommandBus } from '../command-bus/LocalCommandBus.ts';
+import { LocalQueryBus } from '../query-bus/LocalQueryBus.ts';
+import { LocalEventBus } from '../event-bus/LocalEventBus.ts';
+import { LocalEngineRegistry } from '../registry/LocalEngineRegistry.ts';
 
 export class AurelianKernel implements Kernel {
     private _state: KernelState = 'Shutdown';
@@ -57,7 +57,9 @@ export class AurelianKernel implements Kernel {
 
         this.queryBus = {
             execute: async (query) => {
-                const start = performance.now();
+                // NOTE (debt, Phase 2): query latency is not yet recorded. `averageDispatchTime`
+                // and `peakDispatchTime` describe commands only. Query timing fields are added
+                // when kernel observability is rebuilt.
                 try {
                     const result = await this._internalQueryBus.execute(query);
                     this.metrics.queriesProcessed++;

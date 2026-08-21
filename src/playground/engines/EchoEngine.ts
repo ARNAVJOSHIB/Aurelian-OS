@@ -1,4 +1,4 @@
-import { Engine, Command, CommandResult, Query, QueryResult } from '../../kernel/interfaces';
+import type { Engine, Command, CommandResult, Query, QueryResult } from '../../kernel/interfaces/index.ts';
 
 export class EchoEngine implements Engine {
     readonly id = 'echo-engine-001';

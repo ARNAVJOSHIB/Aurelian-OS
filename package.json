@@ -1,18 +1,31 @@
 {
   "name": "aurelian-os",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+  "version": "0.0.2",
+  "description": "AURELIAN OS - a Cognitive Operating System. Kernel and cognitive engine runtime.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=24.0.0"
   },
-  "keywords": [],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --disable-warning=ExperimentalWarning --test \"src/**/*.test.ts\"",
+    "test:watch": "node --disable-warning=ExperimentalWarning --test --watch \"src/**/*.test.ts\"",
+    "stress": "node --disable-warning=ExperimentalWarning src/playground/scenarios/stress.ts",
+    "verify": "npm run typecheck && npm run test",
+    "build": "tsc",
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\""
+  },
+  "keywords": [
+    "cognitive-os",
+    "agency",
+    "local-first",
+    "kernel"
+  ],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
   "devDependencies": {
     "@types/node": "^26.1.1",
-    "ts-node": "^10.9.2",
     "typescript": "^7.0.2"
   }
 }

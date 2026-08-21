@@ -1,6 +1,6 @@
 // src/kernel/registry/LocalEngineRegistry.ts
 
-import { EngineRegistry, Engine, EngineId } from '../interfaces';
+import type { EngineRegistry, Engine, EngineId } from '../interfaces/index.ts';
 
 export class LocalEngineRegistry implements EngineRegistry {
     private engines = new Map<EngineId, Engine>();

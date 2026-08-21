@@ -1,14 +1,18 @@
 // src/kernel/command-bus/LocalCommandBus.ts
 
-import { CommandBus, Command, CommandResult, EngineRegistry } from '../interfaces';
+import type { CommandBus, Command, CommandResult, EngineRegistry } from '../interfaces/index.ts';
 
 export class LocalCommandBus implements CommandBus {
-    constructor(private registry: EngineRegistry) {}
+    readonly #registry: EngineRegistry;
+
+    constructor(registry: EngineRegistry) {
+        this.#registry = registry;
+    }
 
     async dispatch(command: Command): Promise<CommandResult> {
-        const engines = this.registry.getAllEngines();
+        const engines = this.#registry.getAllEngines();
         const handler = engines.find(e => e.canHandle(command));
-        
+
         if (!handler) {
             return {
                 success: false,

@@ -1,4 +1,4 @@
-import { Engine, Command, CommandResult, Query, QueryResult } from '../../kernel/interfaces';
+import type { Engine, Command, CommandResult, Query, QueryResult } from '../../kernel/interfaces/index.ts';
 
 export class FailureEngine implements Engine {
     readonly id = 'failure-engine-001';
@@ -39,7 +39,7 @@ export class FailureEngine implements Engine {
         return query.type === 'FailQuery';
     }
 
-    async executeQuery(query: Query): Promise<QueryResult> {
+    async executeQuery(_query: Query): Promise<QueryResult> {
         throw new Error('Simulated query failure');
     }
 }

@@ -1,6 +1,6 @@
-import { AurelianKernel } from '../../kernel/core/AurelianKernel';
-import { EchoEngine } from '../engines/EchoEngine';
-import { FailureEngine } from '../engines/FailureEngine';
+import { AurelianKernel } from '../../kernel/core/AurelianKernel.ts';
+import { EchoEngine } from '../engines/EchoEngine.ts';
+import { FailureEngine } from '../engines/FailureEngine.ts';
 
 async function runStressTest() {
     console.log('--- AURELIAN OS EVENT STORM STRESS TEST ---');

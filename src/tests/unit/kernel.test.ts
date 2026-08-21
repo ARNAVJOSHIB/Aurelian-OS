@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert';
-import { AurelianKernel } from '../../kernel/core/AurelianKernel';
-import { EchoEngine } from '../../playground/engines/EchoEngine';
-import { FailureEngine } from '../../playground/engines/FailureEngine';
-import { Command, Query, Event } from '../../kernel/interfaces';
+import { AurelianKernel } from '../../kernel/core/AurelianKernel.ts';
+import { EchoEngine } from '../../playground/engines/EchoEngine.ts';
+import { FailureEngine } from '../../playground/engines/FailureEngine.ts';
+import type { Command, Query, Event } from '../../kernel/interfaces/index.ts';
 
 test('AURELIAN OS Alpha 0.0.1 - Kernel Architecture Validation', async (t) => {
     const kernel = new AurelianKernel();

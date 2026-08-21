@@ -1,6 +1,6 @@
 // src/kernel/event-bus/LocalEventBus.ts
 
-import { EventBus, Event } from '../interfaces';
+import type { EventBus, Event } from '../interfaces/index.ts';
 
 export class LocalEventBus implements EventBus {
     private subscribers = new Map<string, Array<(event: Event) => void>>();

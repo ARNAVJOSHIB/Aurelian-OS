@@ -1,4 +1,4 @@
-import { Engine, Command, CommandResult, Query, QueryResult } from '../../kernel/interfaces';
+import type { Engine, Command, CommandResult, Query, QueryResult } from '../../kernel/interfaces/index.ts';
 
 export class SlowEngine implements Engine {
     readonly id = 'slow-engine-001';
@@ -24,11 +24,11 @@ export class SlowEngine implements Engine {
         };
     }
 
-    canHandleQuery(query: Query): boolean {
+    canHandleQuery(_query: Query): boolean {
         return false;
     }
 
-    async executeQuery(query: Query): Promise<QueryResult> {
+    async executeQuery(_query: Query): Promise<QueryResult> {
         return { success: false, error: new Error('Not implemented') };
     }
 }
