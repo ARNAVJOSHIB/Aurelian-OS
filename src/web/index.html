@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AURELIAN OS</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="theme-color" content="#5C0000">
+  <link rel="stylesheet" href="./fonts/fonts.css">
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/typography.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/components.css">
+</head>
+<body>
+<a href="#main-content" class="skip-link">SKIP TO MAIN CONTENT</a>
+
+<div class="layout-grid h-full">
+
+  <!-- Primary Navigation (Steampunk Vitoriano, ADR-007) -->
+  <nav aria-label="Primary subsystems" class="sidebar-nav col-span-12 md:col-span-2 lg:col-span-2 flex-col justify-between" style="display: flex; min-height: calc(100vh - 64px); position: sticky; top: 32px;">
+    <div>
+      <div class="flex items-center gap-2 mb-6">
+        <svg class="gear-spin" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+        <div class="font-mono text-sm uppercase" style="letter-spacing: 0.1em; font-weight: var(--font-weight-bold);">
+          AURELIAN
+        </div>
+      </div>
+      <div class="nav-container" id="primary-nav">
+        <a href="#home" data-view="home" class="nav-item active" aria-current="page">HOME</a>
+        <a href="#cognition" data-view="cognition" class="nav-item">COGNITION</a>
+        <a href="#execution" data-view="execution" class="nav-item">EXECUTION</a>
+        <a href="#knowledge" data-view="knowledge" class="nav-item">KNOWLEDGE</a>
+        <a href="#decisions" data-view="decisions" class="nav-item">DECISIONS</a>
+        <a href="#reflect" data-view="reflect" class="nav-item">REFLECT</a>
+        <a href="#system" data-view="system" class="nav-item">SYSTEM</a>
+      </div>
+    </div>
+
+    <div class="nav-container mb-6">
+      <a href="#search" data-view="search" class="nav-item text-sm">SEARCH</a>
+      <button type="button" id="open-command-btn" class="nav-item text-sm" style="background:none;border:none;cursor:pointer;text-align:left;">COMMAND</button>
+      <a href="#settings" data-view="settings" class="nav-item text-sm">SETTINGS</a>
+      <a href="/landing" class="nav-item text-sm">CHARTER SITE</a>
+    </div>
+  </nav>
+
+  <!-- Main Content Area -->
+  <main id="main-content" class="col-span-12 md:col-span-6 lg:col-span-10" tabindex="-1">
+
+    <header class="flex justify-between items-center mb-6" style="flex-wrap: wrap; gap: var(--space-3);">
+      <div class="flex items-center gap-3" style="flex-wrap: wrap;">
+        <div class="font-mono text-sm text-secondary uppercase">COGNITIVE OPERATING SYSTEM</div>
+        <span class="pill-tag" id="alpha-status-pill">ALPHA 0.5 · SQLITE + MULTI-ENGINE</span>
+        <span class="pill-tag" id="operating-mode-pill">MODE: NORMAL</span>
+      </div>
+      <div class="font-numeric text-sm" id="header-clock">--:--</div>
+    </header>
+
+    <!-- HOME + COGNITION -->
+    <div class="layout-grid view-pane" data-views="home cognition" style="padding:0;">
+
+      <!-- Agency Score Circular Chronometer -->
+      <section class="card card-system card-circle md:col-span-4 lg:col-span-3" aria-label="Agency Score">
+        <svg class="instrument-gear-ring gear-spin" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+          <circle cx="60" cy="60" r="54" stroke-dasharray="6 4"></circle>
+          <circle cx="60" cy="60" r="46" stroke-dasharray="2 5"></circle>
+        </svg>
+        <div class="flex-col items-center justify-center h-full w-full" style="padding: var(--space-5); position: relative;">
+          <div class="font-mono text-xxs uppercase opacity-80 mb-2" id="agency-state-badge">BASELINE</div>
+          <div class="font-numeric text-4xl leading-tight mb-2" id="agency-score-value">50</div>
+          <div class="font-mono text-xs uppercase opacity-80" style="letter-spacing: 0.1em;">AGENCY SCORE</div>
+          <div class="font-mono text-xxs text-secondary mt-2" id="agency-trend-delta">NO TREND YET</div>
+        </div>
+      </section>
+
+      <!-- Focus & Confidence Chronometer -->
+      <section class="card card-circle md:col-span-4 lg:col-span-3" aria-label="Focus Instrument">
+        <svg class="instrument-gear-ring gear-spin-reverse" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+          <circle cx="60" cy="60" r="54" stroke-dasharray="5 5"></circle>
+          <circle cx="60" cy="60" r="46"></circle>
+        </svg>
+        <div class="flex-col items-center justify-center h-full w-full" style="padding: var(--space-5); position: relative;">
+          <div class="font-mono text-xxs text-secondary uppercase mb-2" id="focus-state-badge">FOCUS STANDBY</div>
+          <div class="font-numeric text-3xl leading-tight mb-2" id="clock-instrument">--:--</div>
+          <div class="font-mono text-xs uppercase text-secondary mb-2" id="confidence-readout">15% CONFIDENCE</div>
+          <button type="button" class="btn btn-secondary text-xxs" id="quick-focus-btn">START FOCUS</button>
+        </div>
+      </section>
+
+      <!-- Cognition Matrix + SVG Radar -->
+      <section class="card md:col-span-4 lg:col-span-3 flex-col justify-between" aria-label="Agency State Dimensions">
+        <div class="card-header">
+          <span class="card-title">AGENCY STATE</span>
+          <span class="font-mono text-xxs text-muted" id="covered-dims-count">0/5</span>
+        </div>
+        <div class="flex-col gap-3" id="cognition-matrix"></div>
+        <div class="font-mono text-xxs text-secondary mt-4" id="uncertainty-summary">Awaiting observations.</div>
+      </section>
+
+      <!-- Constraints & Active Commitments -->
+      <section class="card card-system md:col-span-4 lg:col-span-3 flex-col justify-between" aria-label="Constraints and Commitments">
+        <div class="card-header">
+          <span class="card-title">CONSTRAINTS</span>
+          <span class="pill-tag" id="obs-count-pill">0 OBS</span>
+        </div>
+        <div class="font-numeric text-display leading-none mb-2" id="constraints-count">00</div>
+        <div class="font-mono text-xs text-secondary" id="constraints-summary">No active constraints detected.</div>
+        <div class="font-mono text-xxs mt-3 opacity-80" id="active-commitments-pill">0 ACTIVE TASKS</div>
+      </section>
+
+      <!-- Register Observation Intent -->
+      <section class="card md:col-span-8 lg:col-span-12" aria-label="Register Cognitive Observation">
+        <div class="card-header">
+          <span class="card-title">REGISTER COGNITIVE OBSERVATION (INTENT → ASSESSMENT)</span>
+          <div class="flex gap-2">
+            <button type="button" class="btn btn-secondary text-xs" id="ai-synthesize-btn">ADVISORY SYNTHESIS</button>
+            <button type="button" class="btn btn-secondary text-xs" id="assess-now-btn">RE-ASSESS</button>
+          </div>
+        </div>
+        <form id="observation-form" class="layout-grid" style="padding:0; gap: var(--space-3);">
+          <select id="obs-dimension" class="field-select col-span-4 md:col-span-2 lg:col-span-2" aria-label="Agency dimension">
+            <option value="attention">ATTENTION</option>
+            <option value="clarity">CLARITY</option>
+            <option value="execution">EXECUTION</option>
+            <option value="learning">LEARNING</option>
+            <option value="autonomy">AUTONOMY</option>
+          </select>
+          <select id="obs-signal" class="field-select col-span-4 md:col-span-2 lg:col-span-2" aria-label="Observation signal">
+            <option value="negative">STRAIN / NEGATIVE</option>
+            <option value="positive">GAIN / POSITIVE</option>
+            <option value="neutral">NEUTRAL</option>
+          </select>
+          <select id="obs-intensity" class="field-select col-span-4 md:col-span-1 lg:col-span-2" aria-label="Signal intensity">
+            <option value="0.8">HIGH (0.8)</option>
+            <option value="0.6" selected>MEDIUM (0.6)</option>
+            <option value="0.35">LOW (0.35)</option>
+          </select>
+          <input id="obs-summary" type="text" class="field-input col-span-4 md:col-span-3 lg:col-span-4" placeholder="Describe cognitive signal or friction..." required>
+          <button type="submit" class="btn btn-primary col-span-4 md:col-span-8 lg:col-span-2">SUBMIT INTENT</button>
+        </form>
+        <div class="font-mono text-xs text-secondary mt-3" id="intent-feedback" aria-live="polite"></div>
+      </section>
+
+      <!-- Advisory Interventions -->
+      <section class="card md:col-span-8 lg:col-span-12" id="intervention-card" aria-label="Advisory Interventions">
+        <div class="card-header">
+          <span class="card-title">INTERVENTIONS · ADVISORY ONLY</span>
+          <span class="pill-tag" id="intervention-status-pill">0 ACTIVE</span>
+        </div>
+        <div id="interventions-container" class="flex-col gap-4"></div>
+      </section>
+
+      <!-- SVG Radar & Cognitive Trajectory -->
+      <section class="card md:col-span-4 lg:col-span-4" aria-label="Capacity Radar">
+        <div class="card-header">
+          <span class="card-title">CAPACITY RADAR</span>
+          <span class="font-mono text-xxs text-muted">RFC-007</span>
+        </div>
+        <svg id="agency-radar-svg" class="viz-svg" viewBox="0 0 240 220" role="img" aria-label="Five-dimension Agency capacity radar"></svg>
+      </section>
+
+      <section class="card md:col-span-4 lg:col-span-8 flex-col justify-between" aria-label="Cognitive Trajectory">
+        <div class="card-header">
+          <span class="card-title">COGNITIVE TRAJECTORY</span>
+          <span class="pill-tag" id="trajectory-trend-pill">INSUFFICIENT DATA</span>
+        </div>
+        <svg id="trajectory-svg" class="viz-svg mb-3" viewBox="0 0 560 96" role="img" aria-label="Agency Score trajectory"></svg>
+        <div class="dot-matrix mb-3" id="trajectory-dots"></div>
+        <div class="font-mono text-xs text-secondary" id="trajectory-caption">Run assessments to build an observable Agency trajectory.</div>
+      </section>
+
+    </div>
+
+    <!-- EXECUTION VIEW (Mission -> Project -> Task + Focus Sessions) -->
+    <div class="layout-grid view-pane is-hidden" data-views="execution" style="padding:0;">
+      <section class="card md:col-span-8 lg:col-span-6" aria-label="Create Mission">
+        <div class="card-header"><span class="card-title">NEW MISSION (MSS §10)</span></div>
+        <form id="mission-form" class="flex-col gap-3">
+          <input id="mission-title" type="text" class="field-input" placeholder="Mission title (e.g. Ship Cognitive OS Alpha 0.5)" required>
+          <input id="mission-purpose" type="text" class="field-input" placeholder="Long-term purpose" required>
+          <button type="submit" class="btn btn-primary text-xs">CREATE MISSION</button>
+        </form>
+      </section>
+
+      <section class="card md:col-span-8 lg:col-span-6" aria-label="Create Project or Task">
+        <div class="card-header"><span class="card-title">ADD PROJECT / TASK</span></div>
+        <form id="project-form" class="flex-col gap-3 mb-4">
+          <div class="flex gap-2">
+            <select id="project-mission-select" class="field-select w-full" aria-label="Parent mission"></select>
+            <input id="project-title" type="text" class="field-input w-full" placeholder="Project title" required>
+            <button type="submit" class="btn btn-secondary text-xs">ADD PROJECT</button>
+          </div>
+        </form>
+        <form id="task-form" class="flex gap-2">
+          <select id="task-project-select" class="field-select w-full" aria-label="Parent project"></select>
+          <input id="task-title" type="text" class="field-input w-full" placeholder="Task title" required>
+          <button type="submit" class="btn btn-primary text-xs">ADD TASK</button>
+        </form>
+      </section>
+
+      <section class="card md:col-span-8 lg:col-span-12" aria-label="Mission Hierarchy">
+        <div class="card-header">
+          <span class="card-title">MISSIONS · PROJECTS · TASKS</span>
+          <span class="pill-tag" id="execution-summary-pill">0 MISSIONS</span>
+        </div>
+        <div id="missions-hierarchy-list" class="flex-col gap-4"></div>
+      </section>
+    </div>
+
+    <!-- KNOWLEDGE VIEW (Phase 4 Knowledge Graph + FTS5 Search) -->
+    <div class="layout-grid view-pane is-hidden" data-views="knowledge" style="padding:0;">
+      <section class="card md:col-span-8 lg:col-span-6" aria-label="Add Knowledge Item">
+        <div class="card-header">
+          <span class="card-title">ADD KNOWLEDGE ITEM</span>
+          <span class="pill-tag" id="knowledge-backend-pill">FTS5</span>
+        </div>
+        <form id="knowledge-form" class="flex-col gap-3">
+          <div class="flex gap-2">
+            <input id="knw-title" type="text" class="field-input w-full" placeholder="Knowledge title" required>
+            <select id="knw-kind" class="field-select" aria-label="Knowledge kind">
+              <option value="principle">PRINCIPLE</option>
+              <option value="heuristic">HEURISTIC</option>
+              <option value="fact">FACT</option>
+              <option value="insight">INSIGHT</option>
+              <option value="note">NOTE</option>
+            </select>
+          </div>
+          <textarea id="knw-content" class="field-textarea" placeholder="Verified information, principle, or insight..." required></textarea>
+          <input id="knw-tags" type="text" class="field-input" placeholder="Comma-separated tags (e.g. agency, focus, sqlite)">
+          <button type="submit" class="btn btn-primary text-xs">SAVE KNOWLEDGE</button>
+        </form>
+      </section>
+
+      <section class="card md:col-span-8 lg:col-span-6" aria-label="Link Knowledge Graph">
+        <div class="card-header"><span class="card-title">SEMANTIC GRAPH LINK</span></div>
+        <form id="knowledge-link-form" class="flex-col gap-3">
+          <select id="link-from-select" class="field-select" aria-label="Source knowledge node"></select>
+          <select id="link-relation-select" class="field-select" aria-label="Semantic relation">
+            <option value="supports">SUPPORTS</option>
+            <option value="refines">REFINES</option>
+            <option value="applies_to">APPLIES_TO</option>
+            <option value="derived_from">DERIVED_FROM</option>
+            <option value="contradicts">CONTRADICTS</option>
+          </select>
+          <select id="link-to-select" class="field-select" aria-label="Target knowledge node"></select>
+          <input id="link-rationale" type="text" class="field-input" placeholder="Relationship rationale">
+          <button type="submit" class="btn btn-secondary text-xs">LINK NODES</button>
+        </form>
+      </section>
+
+      <section class="card md:col-span-8 lg:col-span-12" aria-label="Knowledge Graph Visualization">
+        <div class="card-header">
+          <span class="card-title">KNOWLEDGE GRAPH</span>
+          <span class="pill-tag" id="knowledge-graph-counts">0 NODES · 0 EDGES</span>
+        </div>
+        <svg id="knowledge-graph-svg" class="viz-svg mb-4" viewBox="0 0 720 260" role="img" aria-label="Knowledge graph visualization"></svg>
+        <div id="knowledge-list" class="flex-col gap-3"></div>
+      </section>
+    </div>
+
+    <!-- DECISIONS VIEW -->
+    <div class="layout-grid view-pane is-hidden" data-views="decisions" style="padding:0;">
+      <section class="card md:col-span-8 lg:col-span-12" aria-label="Create Decision">
+        <div class="card-header"><span class="card-title">NEW DECISION (ADR-003 · ≥2 ALTERNATIVES)</span></div>
+        <form id="decision-form" class="flex-col gap-3">
+          <input id="dec-prompt" type="text" class="field-input" placeholder="Decision question (e.g. Prioritize offline search over sync?)" required>
+          <div class="flex gap-2" style="flex-wrap: wrap;">
+            <input id="dec-alt1" type="text" class="field-input w-full" placeholder="Alternative A" required>
+            <input id="dec-alt2" type="text" class="field-input w-full" placeholder="Alternative B" required>
+            <select id="dec-reversibility" class="field-select" aria-label="Reversibility">
+              <option value="reversible">REVERSIBLE</option>
+              <option value="hard_to_reverse">HARD TO REVERSE</option>
+              <option value="irreversible">IRREVERSIBLE</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary text-xs">STAGE DECISION</button>
+        </form>
+      </section>
+
+      <section class="card md:col-span-8 lg:col-span-12" aria-label="Decision Register">
+        <div class="card-header"><span class="card-title">DECISION REGISTER</span></div>
+        <div id="decisions-list" class="flex-col gap-4"></div>
+      </section>
+    </div>
+
+    <!-- REFLECT VIEW -->
+    <div class="layout-grid view-pane is-hidden" data-views="reflect" style="padding:0;">
+      <section class="card md:col-span-8 lg:col-span-12" aria-label="Record Reflection">
+        <div class="card-header"><span class="card-title">RECORD REFLECTION (OUTCOME → KNOWLEDGE)</span></div>
+        <form id="reflection-form" class="flex-col gap-3">
+          <div class="flex gap-2">
+            <select id="ref-period" class="field-select" aria-label="Reflection period">
+              <option value="session">SESSION</option>
+              <option value="daily">DAILY</option>
+              <option value="weekly">WEEKLY</option>
+              <option value="project">PROJECT</option>
+            </select>
+            <input id="ref-subject" type="text" class="field-input w-full" placeholder="Subject / session reviewed" required>
+          </div>
+          <div class="flex gap-2" style="flex-wrap: wrap;">
+            <input id="ref-expected" type="text" class="field-input w-full" placeholder="Expected outcome" required>
+            <input id="ref-actual" type="text" class="field-input w-full" placeholder="Actual outcome" required>
+          </div>
+          <input id="ref-lesson" type="text" class="field-input" placeholder="Key reusable lesson (optional)">
+          <button type="submit" class="btn btn-primary text-xs">SAVE REFLECTION</button>
+        </form>
+      </section>
+
+      <section class="card md:col-span-8 lg:col-span-12" aria-label="Reflection Log">
+        <div class="card-header">
+          <span class="card-title">REFLECTION LOG</span>
+          <span class="pill-tag" id="reflection-summary-pill">0 REFLECTIONS</span>
+        </div>
+        <div id="reflections-list" class="flex-col gap-4"></div>
+      </section>
+    </div>
+
+    <!-- SEARCH VIEW -->
+    <div class="layout-grid view-pane is-hidden" data-views="search" style="padding:0;">
+      <section class="card md:col-span-8 lg:col-span-12" aria-label="Local Search">
+        <div class="card-header">
+          <span class="card-title">GLOBAL LOCAL SEARCH (&lt;100MS FTS5 + STATE)</span>
+          <span class="pill-tag" id="search-latency-pill">READY</span>
+        </div>
+        <form id="global-search-form" class="flex gap-2 mb-4">
+          <input id="global-search-input" type="text" class="field-input w-full" placeholder="Search knowledge items, decisions, missions, or events...">
+          <button type="submit" class="btn btn-primary text-xs">SEARCH</button>
+        </form>
+        <div id="global-search-results" class="flex-col gap-3"></div>
+      </section>
+    </div>
+
+    <!-- SYSTEM VIEW (shown on home bottom too or full view) -->
+    <div class="layout-grid view-pane mt-4" data-views="home system" style="padding:0;">
+      <section class="card card-system md:col-span-4 lg:col-span-4 flex-col justify-between" aria-label="Kernel Status">
+        <div class="card-header">
+          <span class="card-title">KERNEL SYSTEM</span>
+          <span class="font-mono text-xxs text-secondary" id="kernel-version">v0.0.3</span>
+        </div>
+        <div class="status-indicator active mb-4" id="kernel-health-indicator" style="font-size: var(--font-size-sm);">
+          <div class="status-dot"></div>
+          <span id="kernel-state-label">READY · HEALTHY</span>
+        </div>
+        <div class="flex-col gap-2 font-mono text-xs text-secondary" id="kernel-metrics-summary"></div>
+        <div class="mt-4">
+          <button type="button" class="btn btn-secondary text-xxs" id="toggle-defer-btn">TOGGLE BG DEFERRAL</button>
+        </div>
+      </section>
+
+      <section class="card md:col-span-4 lg:col-span-8 flex-col justify-between" aria-label="System Event Stream">
+        <div class="card-header">
+          <span class="card-title">SYSTEM EVENT STREAM</span>
+          <span class="font-mono text-xxs text-muted" id="event-filter-label">ALL EVENTS</span>
+        </div>
+        <div class="event-list" id="event-stream-list" style="max-height: 220px; overflow-y: auto;"></div>
+      </section>
+
+      <section class="card md:col-span-8 lg:col-span-12 view-pane is-hidden" data-views="system" aria-label="Registered Services and Engines">
+        <div class="card-header"><span class="card-title">SERVICES &amp; ENGINES REGISTRY HEALTH</span></div>
+        <table class="data-table">
+          <thead><tr><th>ID</th><th>KIND</th><th>STATUS</th><th>STREAK</th><th>TOTAL FAILURES</th></tr></thead>
+          <tbody id="registry-health-tbody"></tbody>
+        </table>
+      </section>
+    </div>
+
+    <!-- SETTINGS VIEW -->
+    <div class="layout-grid view-pane is-hidden" data-views="settings" style="padding:0;">
+      <section class="card md:col-span-4 lg:col-span-6" aria-label="Theme and Operating Mode">
+        <div class="card-header"><span class="card-title">APPEARANCE &amp; OPERATING MODE</span></div>
+        <div class="flex-col gap-4">
+          <div>
+            <label for="theme-select" class="font-mono text-xs text-secondary block mb-2">VICTORIAN PALETTE (ADR-007)</label>
+            <select id="theme-select" class="field-select w-full">
+              <option value="parchment">PARCHMENT &amp; BRASS (STANDARD)</option>
+              <option value="high-contrast">HIGH-CONTRAST ARCHIVE</option>
+            </select>
+          </div>
+          <div>
+            <label for="mode-select" class="font-mono text-xs text-secondary block mb-2">COGNITIVE OPERATING MODE (MSS §24)</label>
+            <div class="flex gap-2">
+              <select id="mode-select" class="field-select w-full">
+                <option value="Normal">NORMAL</option>
+                <option value="Deep Work">DEEP WORK (DEFERS BG QUEUE)</option>
+                <option value="Focus Mode">FOCUS MODE (DEFERS BG QUEUE)</option>
+                <option value="Learning">LEARNING</option>
+                <option value="Planning">PLANNING</option>
+                <option value="Reflection">REFLECTION</option>
+                <option value="Recovery">RECOVERY</option>
+                <option value="Offline Mode">OFFLINE MODE</option>
+              </select>
+              <button type="button" id="apply-mode-btn" class="btn btn-primary text-xs">APPLY</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card md:col-span-4 lg:col-span-6" aria-label="Backup and Encrypted Vault">
+        <div class="card-header"><span class="card-title">LOCAL BACKUP &amp; AES-256-GCM VAULT</span></div>
+        <div class="flex-col gap-3">
+          <input id="backup-passphrase" type="password" class="field-input" placeholder="Optional passphrase (>=4 chars) for encrypted export">
+          <div class="flex gap-2">
+            <button type="button" id="export-backup-btn" class="btn btn-primary text-xs">EXPORT BACKUP JSON</button>
+            <button type="button" id="restore-backup-btn" class="btn btn-secondary text-xs">RESTORE FROM BOX</button>
+          </div>
+          <textarea id="backup-json-box" class="field-textarea" placeholder="Backup JSON envelope appears here..."></textarea>
+          <div class="font-mono text-xs text-secondary" id="backup-feedback" aria-live="polite"></div>
+        </div>
+      </section>
+    </div>
+
+  </main>
+</div>
+
+<!-- Command Palette Modal -->
+<div class="palette-backdrop" id="command-palette" hidden role="dialog" aria-modal="true" aria-labelledby="palette-title">
+  <div class="palette-panel">
+    <div class="card-header">
+      <span class="card-title" id="palette-title">KERNEL COMMAND PALETTE</span>
+      <button type="button" class="btn btn-secondary text-xs" id="close-palette-btn">ESC</button>
+    </div>
+    <div class="flex-col gap-3">
+      <input id="palette-search-input" type="text" class="field-input w-full" placeholder="Filter event stream or launch quick action...">
+      <div class="flex gap-2" style="flex-wrap: wrap;">
+        <button type="button" class="btn btn-primary text-xs" data-cmd="AssessAgency">ASSESS AGENCY</button>
+        <button type="button" class="btn btn-secondary text-xs" data-cmd="RecalculateAgency">RECALCULATE</button>
+        <button type="button" class="btn btn-secondary text-xs" data-nav="knowledge">OPEN KNOWLEDGE</button>
+        <button type="button" class="btn btn-secondary text-xs" data-nav="execution">OPEN EXECUTION</button>
+        <button type="button" class="btn btn-secondary text-xs" id="clear-filter-btn">CLEAR FILTER</button>
+      </div>
+      <div class="font-mono text-xs text-secondary">Shortcut: Ctrl+K / Cmd+K</div>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>

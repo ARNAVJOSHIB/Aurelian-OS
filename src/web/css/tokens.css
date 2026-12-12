@@ -1,0 +1,170 @@
+:root {
+  /* Steampunk Vitoriano Design System Variables (ADR-007) */
+  --brass-steampunk: #B5A642;
+  --mahogany-steampunk: #5C0000;
+  --sepia-steampunk: #704214;
+  --parchment-steampunk: #F5DEB3;
+  --copper-steampunk: #B87333;
+  --teal-steampunk: #008080;
+  --clockwork-orange: #D46A00;
+  --ivory-steampunk: #FFFFF0;
+  --charcoal-ink: #1C1410;
+  --gear-animation-duration: 20s;
+  --font-steampunk: 'IM Fell English', serif;
+
+  /* Base Palette Mapped to Steampunk Tokens (No pure #000000) */
+  --color-black: #1C1410;
+  --color-black-strong: #140D0A;
+  --color-black-soft: #2A1B14;
+
+  --color-white: #FFFFF0;
+  --color-white-soft: #FAF0D8;
+  --color-white-warm: #F5DEB3;
+
+  --color-gray-50: #FAF0D8;
+  --color-gray-100: #F5DEB3;
+  --color-gray-200: #DFC491;
+  --color-gray-300: #C4A86B;
+  --color-gray-400: #9E7C4B;
+  --color-gray-500: #704214;
+  --color-gray-600: #5C0000;
+  --color-gray-700: #462510;
+  --color-gray-800: #3A1D0D;
+  --color-gray-900: #281308;
+
+  --color-red: #D46A00;
+  --color-red-dark: #A65200;
+  --color-red-light: #E88B2E;
+  --color-red-soft: #F7DFC2;
+
+  /* Semantic Surface & Text Tokens (Full Parchment Mode) */
+  --color-bg: var(--parchment-steampunk);
+  --color-surface: var(--ivory-steampunk);
+  --color-surface-dark: var(--mahogany-steampunk);
+  --color-surface-raised: var(--ivory-steampunk);
+  --color-surface-sunken: #F1D7A4;
+  --color-surface-system: var(--mahogany-steampunk);
+  --color-surface-intervention: var(--clockwork-orange);
+
+  --color-text-primary: var(--mahogany-steampunk);
+  --color-text-secondary: var(--sepia-steampunk);
+  --color-text-muted: #8A5B2B;
+  --color-text-inverse: var(--parchment-steampunk);
+
+  --color-border-default: var(--brass-steampunk);
+  --color-border-strong: var(--sepia-steampunk);
+  --color-border-dark: rgba(181, 166, 66, 0.45);
+  --color-border-active: var(--teal-steampunk);
+
+  --color-accent: var(--teal-steampunk);
+  --color-accent-surface: #DCEBEB;
+
+  --color-focus: var(--teal-steampunk);
+  --color-error: var(--mahogany-steampunk);
+  --color-warning: var(--clockwork-orange);
+  --color-intervention: var(--clockwork-orange);
+
+  /* Typography */
+  --font-family-primary: var(--font-steampunk);
+  --font-family-mono: 'JetBrains Mono', monospace;
+  --font-family-display: var(--font-steampunk);
+  --font-family-numeric: 'JetBrains Mono', monospace;
+
+  --font-size-xxs: 11px;
+  --font-size-xs: 12px;
+  --font-size-sm: 14px;
+  --font-size-md: 16px;
+  --font-size-lg: 20px;
+  --font-size-xl: 24px;
+  --font-size-2xl: 36px;
+  --font-size-3xl: 48px;
+  --font-size-4xl: 64px;
+  --font-size-display: 76px;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --line-height-base: 1.6;
+  --line-height-tight: 1.15;
+
+  /* Spacing (8px base unit) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+  --space-9: 48px;
+  --space-10: 64px;
+  --space-11: 80px;
+  --space-12: 112px;
+
+  /* Radius */
+  --radius-none: 0px;
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-pill: 999px;
+  --radius-circle: 50%;
+
+  /* Borders & Shadows */
+  --border-width-thin: 1px;
+  --shadow-none: none;
+  --shadow-sm: 0 2px 12px rgba(28, 20, 16, 0.14);
+  --shadow-md: 0 8px 22px rgba(28, 20, 16, 0.24);
+  --shadow-lg: 0 14px 34px rgba(28, 20, 16, 0.34);
+
+  /* Motion */
+  --motion-duration-instant: 100ms;
+  --motion-duration-fast: 200ms;
+  --motion-duration-normal: 300ms;
+  --motion-duration-slow: 480ms;
+  --motion-duration-system: 600ms;
+
+  --motion-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-ease-emphasized: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Dot Matrix */
+  --dot-size-xs: 3px;
+  --dot-size-sm: 4px;
+  --dot-size-md: 5px;
+  --dot-size-lg: 7px;
+
+  --dot-gap-xs: 2px;
+  --dot-gap-sm: 4px;
+  --dot-gap-md: 6px;
+
+  --dot-inactive: #D3B882;
+  --dot-active: var(--mahogany-steampunk);
+  --dot-important: var(--clockwork-orange);
+  --dot-disabled: #E3CE9E;
+
+  /* Icons */
+  --icon-xs: 12px;
+  --icon-sm: 16px;
+  --icon-md: 20px;
+  --icon-lg: 24px;
+  --icon-xl: 32px;
+  --icon-display: 48px;
+}
+
+:root[data-theme="high-contrast"] {
+  --color-bg: #EFE0B9;
+  --color-surface: #FFFFF6;
+  --color-text-primary: #3D0000;
+  --color-text-secondary: #4E2C0B;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

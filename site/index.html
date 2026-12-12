@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AURELIAN OS — Sovereign Clockwork Cognitive Operating System</title>
+  <meta name="description" content="AURELIAN OS is a local-first Cognitive Operating System engineered in brass, leather, and deterministic architecture to strengthen human agency over automation.">
+  <meta name="keywords" content="Aurelian OS, Cognitive Operating System, Agency Score, Local-First Knowledge Graph, Decision Ledger, Steampunk Vitoriano">
+  <meta property="og:title" content="AURELIAN OS — Precision Instrumentation for Human Agency">
+  <meta property="og:description" content="Zero cloud lock-in. Seven isolated cognitive engines, node:sqlite local persistence, and calibrated Agency State telemetry.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aurelian-os.local/">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --brass-steampunk: #B5A642;
+      --mahogany-steampunk: #5C0000;
+      --sepia-steampunk: #704214;
+      --parchment-steampunk: #F5DEB3;
+      --copper-steampunk: #B87333;
+      --teal-steampunk: #008080;
+      --clockwork-orange: #D46A00;
+      --ivory-steampunk: #FFFFF0;
+      --charcoal-ink: #1C1410;
+      --gear-animation-duration: 20s;
+      --font-steampunk: 'IM Fell English', serif;
+      --font-mono-tech: 'JetBrains Mono', monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-steampunk);
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--mahogany-steampunk);
+      background-color: var(--parchment-steampunk);
+      background-image:
+        radial-gradient(circle at 16% 10%, rgba(212, 106, 0, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 86% 24%, rgba(181, 166, 66, 0.22) 0%, transparent 48%),
+        radial-gradient(circle at 50% 82%, rgba(184, 115, 51, 0.14) 0%, transparent 50%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.44  0 0 0 0 0.26  0 0 0 0 0.08  0 0 0 0.075 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+      overflow-x: hidden;
+    }
+
+    .font-tech { font-family: var(--font-mono-tech); }
+    .letterpress-title { text-shadow: 1px 1px 0 var(--ivory-steampunk); letter-spacing: -0.015em; }
+    .measure-copy { max-width: 72ch; }
+
+    .schematic-grid {
+      background-image:
+        linear-gradient(to right, rgba(112, 66, 20, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(112, 66, 20, 0.08) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    .brass-panel {
+      background-color: var(--ivory-steampunk);
+      border: 3px solid var(--brass-steampunk);
+      border-radius: 0.5rem;
+      box-shadow:
+        0 4px 18px rgba(28, 20, 16, 0.22),
+        inset 0 0 0 1px rgba(112, 66, 20, 0.35),
+        inset 0 1px 0 rgba(255, 255, 240, 0.9);
+      position: relative;
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease;
+    }
+    .brass-panel:hover {
+      transform: scale(1.015);
+      box-shadow:
+        0 10px 26px rgba(28, 20, 16, 0.3),
+        0 0 18px rgba(212, 106, 0, 0.16),
+        inset 0 0 0 1px rgba(112, 66, 20, 0.45);
+    }
+
+    .leather-mahogany {
+      background-color: var(--mahogany-steampunk);
+      color: var(--parchment-steampunk);
+      background-image:
+        radial-gradient(circle at 25% 20%, rgba(212, 106, 0, 0.22), transparent 55%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cfilter id='l'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.35' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.1  0 0 0 0 0.03  0 0 0 0 0.02  0 0 0 0.22 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23l)'/%3E%3C/svg%3E");
+      border: 3px solid var(--brass-steampunk);
+      border-radius: 0.5rem;
+      box-shadow: 0 10px 28px rgba(28, 20, 16, 0.4), inset 0 0 0 2px rgba(245, 222, 179, 0.18);
+      position: relative;
+    }
+    .leather-stitch::after {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border: 1px dashed rgba(181, 166, 66, 0.55);
+      border-radius: 0.3rem;
+      pointer-events: none;
+    }
+
+    .gaslamp-glow { position: relative; }
+    .gaslamp-glow::before {
+      content: "";
+      position: absolute;
+      inset: -18px;
+      background: radial-gradient(circle, rgba(212, 106, 0, 0.24) 0%, rgba(181, 166, 66, 0.09) 45%, transparent 72%);
+      z-index: -1;
+      pointer-events: none;
+      border-radius: 999px;
+    }
+
+    .rivet-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 30% 30%, var(--ivory-steampunk), var(--brass-steampunk) 55%, var(--sepia-steampunk));
+      border: 1px solid var(--sepia-steampunk);
+      box-shadow: 0 1px 2px rgba(28, 20, 16, 0.45);
+    }
+
+    .btn-brass-primary {
+      background-color: var(--brass-steampunk);
+      color: var(--charcoal-ink);
+      border: 2px solid var(--sepia-steampunk);
+      border-radius: 0.5rem;
+      padding: 0.75rem 1.35rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 240, 0.7), 0 3px 8px rgba(28, 20, 16, 0.28);
+      transition: transform 200ms ease, background-color 200ms ease, box-shadow 200ms ease;
+    }
+    .btn-brass-primary:hover {
+      background-color: #A49537;
+      transform: scale(1.03);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 240, 0.8), 0 6px 14px rgba(28, 20, 16, 0.34);
+    }
+    .btn-brass-primary:active { transform: translateY(-1px); }
+
+    .btn-brass-secondary {
+      background-color: transparent;
+      color: var(--mahogany-steampunk);
+      border: 1.5px solid var(--sepia-steampunk);
+      border-radius: 0.5rem;
+      padding: 0.75rem 1.35rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 200ms ease, background-color 200ms ease;
+    }
+    .btn-brass-secondary:hover {
+      background-color: rgba(181, 166, 66, 0.22);
+      transform: scale(1.03);
+    }
+
+    .navbar-brass {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(245, 222, 179, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 3px solid var(--brass-steampunk);
+      box-shadow: 0 4px 14px rgba(28, 20, 16, 0.22);
+    }
+
+    @keyframes gear-rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes gear-rotate-ccw {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    .gear-spin {
+      animation: gear-rotate var(--gear-animation-duration) linear infinite;
+      transform-origin: center;
+      will-change: transform;
+    }
+    .gear-spin-reverse {
+      animation: gear-rotate-ccw calc(var(--gear-animation-duration) * 0.7) linear infinite;
+      transform-origin: center;
+      will-change: transform;
+    }
+
+    .orrery-stage { perspective: 1000px; }
+    .orrery-frame {
+      transform-style: preserve-3d;
+      transform: rotateX(10deg) rotateY(-12deg);
+      transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .orrery-stage:hover .orrery-frame { transform: rotateX(4deg) rotateY(-4deg); }
+    .orrery-layer-front { transform: translateZ(26px); }
+    .orrery-layer-mid { transform: translateZ(10px); }
+
+    @media (min-width: 1024px) {
+      .pricing-asymmetric {
+        display: grid;
+        grid-template-columns: 1fr 1.18fr 1fr;
+        gap: 1.75rem;
+        align-items: stretch;
+      }
+    }
+
+    .steampunk-input {
+      background-color: var(--ivory-steampunk);
+      color: var(--charcoal-ink);
+      border: 1px solid var(--sepia-steampunk);
+      border-radius: 0.5rem;
+      padding: 0.7rem 0.9rem;
+      width: 100%;
+      transition: border-color 180ms ease, box-shadow 180ms ease;
+    }
+    .steampunk-input:focus {
+      outline: 2px solid var(--teal-steampunk);
+      outline-offset: 2px;
+      border-color: var(--teal-steampunk);
+    }
+
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 480ms ease-out, transform 480ms ease-out;
+    }
+    .reveal-item.is-visible { opacity: 1; transform: translateY(0); }
+
+    .brass-toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 500;
+      max-width: 360px;
+      transition: opacity 250ms ease, transform 250ms ease;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .gear-spin, .gear-spin-reverse { animation: none !important; }
+      .reveal-item { opacity: 1; transform: none; transition: none; }
+      * { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="schematic-grid antialiased">
+
+  <!-- Navbar -->
+  <header class="navbar-brass">
+    <div class="max-w-[1280px] mx-auto px-6 py-3 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-3 cursor-pointer transition-all hover:opacity-90" aria-label="AURELIAN OS Home">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-full border-2 border-[#704214] bg-[#5C0000] text-[#F5DEB3] shadow-md">
+          <svg class="w-6 h-6 gear-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </span>
+        <div>
+          <span class="block text-xl font-bold tracking-wide text-[#5C0000] letterpress-title">AURELIAN OS</span>
+          <span class="block font-tech text-[10px] uppercase tracking-[0.2em] text-[#704214]">COGNITIVE OPERATING SYSTEM · ALPHA 0.5</span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-7 text-sm font-medium tracking-wide">
+        <a href="#features" class="cursor-pointer transition-all text-[#5C0000] hover:text-[#008080] border-b-2 border-transparent hover:border-[#008080] py-1">Engines</a>
+        <a href="#testimonials" class="cursor-pointer transition-all text-[#5C0000] hover:text-[#008080] border-b-2 border-transparent hover:border-[#008080] py-1">Practitioners</a>
+        <a href="#pricing" class="cursor-pointer transition-all text-[#5C0000] hover:text-[#008080] border-b-2 border-transparent hover:border-[#008080] py-1">Charters</a>
+        <a href="#dispatch" class="cursor-pointer transition-all text-[#5C0000] hover:text-[#008080] border-b-2 border-transparent hover:border-[#008080] py-1">Commission</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="../src/web/index.html" data-console-link class="hidden sm:inline-flex items-center gap-2 btn-brass-primary text-sm">
+          <span>Enter Live Console</span>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
+          </svg>
+        </a>
+        <button id="mobile-menu-btn" type="button" class="md:hidden cursor-pointer transition-all p-2 rounded border-2 border-[#B5A642] bg-[#FFFFF0] text-[#5C0000]" aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle Menu">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-nav" class="hidden md:hidden border-t-2 border-[#B5A642] bg-[#F5DEB3] px-6 py-4 space-y-3">
+      <a href="#features" class="block cursor-pointer transition-all text-[#5C0000] hover:text-[#008080] py-1">Engines</a>
+      <a href="#testimonials" class="block cursor-pointer transition-all text-[#5C0000] hover:text-[#008080] py-1">Practitioners</a>
+      <a href="#pricing" class="block cursor-pointer transition-all text-[#5C0000] hover:text-[#008080] py-1">Charters</a>
+      <a href="#dispatch" class="block cursor-pointer transition-all text-[#5C0000] hover:text-[#008080] py-1">Commission</a>
+      <a href="../src/web/index.html" data-console-link class="block cursor-pointer font-bold text-[#008080] py-1">Open Live Console</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO SECTION -->
+    <section class="min-h-[88dvh] flex items-center py-14 md:py-20">
+      <div class="max-w-[1280px] mx-auto px-6 w-full grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-6 reveal-item is-visible">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded border-2 border-[#B5A642] bg-[#FFFFF0] shadow-sm">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#D46A00] shadow-[0_0_8px_#D46A00]"></span>
+            <span class="font-tech text-xs font-medium tracking-[0.14em] uppercase text-[#704214]">
+              ADR-003 · AGENCY OVER AUTOMATION · ZERO RUNTIME DEPS
+            </span>
+          </div>
+
+          <h1 class="font-bold text-[#5C0000] letterpress-title leading-[1.08]" style="font-size: clamp(2.5rem, 5vw, 4rem);">
+            Clockwork Instrumentation Built to Compound Human Agency.
+          </h1>
+
+          <p class="text-lg text-[#704214] measure-copy">
+            AURELIAN OS is not another checklist or chatbot. It is a local-first Cognitive Operating System coupling a deterministic Kernel, seven isolated reasoning engines, and ciphered SQLite vaults to strengthen how you think, decide, and execute.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#dispatch" class="btn-brass-primary inline-flex items-center gap-2.5 text-base">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              <span>Commission Local Runtime</span>
+            </a>
+            <a href="#features" class="btn-brass-secondary inline-flex items-center gap-2.5 text-base">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+              </svg>
+              <span>Inspect Architecture Plates</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t-2 border-[#B5A642]/60 max-w-xl">
+            <div>
+              <div class="font-tech text-2xl font-bold text-[#5C0000]" id="hero-score-readout">78 PTS</div>
+              <div class="font-tech text-[11px] uppercase tracking-wider text-[#704214]">Agency Score (RFC-007)</div>
+            </div>
+            <div>
+              <div class="font-tech text-2xl font-bold text-[#008080]">7 ENGINES</div>
+              <div class="font-tech text-[11px] uppercase tracking-wider text-[#704214]">Kernel Orchestrated</div>
+            </div>
+            <div>
+              <div class="font-tech text-2xl font-bold text-[#D46A00]" id="hero-mode-readout">NORMAL</div>
+              <div class="font-tech text-[11px] uppercase tracking-wider text-[#704214]">Attention Governor</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3D Mechanical Agency Chronometer -->
+        <div class="lg:col-span-5 orrery-stage">
+          <div class="orrery-frame leather-mahogany leather-stitch p-6 md:p-8 gaslamp-glow">
+            <span class="rivet-dot absolute top-3 left-3"></span>
+            <span class="rivet-dot absolute top-3 right-3"></span>
+            <span class="rivet-dot absolute bottom-3 left-3"></span>
+            <span class="rivet-dot absolute bottom-3 right-3"></span>
+
+            <div class="flex items-center justify-between mb-4 border-b border-[#B5A642]/40 pb-3">
+              <span class="font-tech text-xs uppercase tracking-[0.18em] text-[#F5DEB3]">AGENCY CHRONOMETER · RFC-002</span>
+              <span class="inline-flex items-center gap-1.5 font-tech text-[11px] px-2.5 py-0.5 rounded bg-[#008080] text-[#FFFFF0]">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#FFFFF0]"></span>
+                KERNEL READY
+              </span>
+            </div>
+
+            <div class="relative w-full aspect-square max-w-[320px] mx-auto my-2 flex items-center justify-center orrery-layer-mid">
+              <svg viewBox="0 0 320 320" class="w-full h-full drop-shadow-xl" aria-label="Interactive 3D Agency Chronometer">
+                <defs>
+                  <radialGradient id="brassBezel" cx="40%" cy="35%" r="65%">
+                    <stop offset="0%" stop-color="#FFFFF0"/>
+                    <stop offset="35%" stop-color="#B5A642"/>
+                    <stop offset="85%" stop-color="#704214"/>
+                    <stop offset="100%" stop-color="#3E2008"/>
+                  </radialGradient>
+                  <radialGradient id="gasGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#D46A00" stop-opacity="0.55"/>
+                    <stop offset="65%" stop-color="#B87333" stop-opacity="0.18"/>
+                    <stop offset="100%" stop-color="#5C0000" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <circle cx="160" cy="160" r="142" fill="url(#gasGlow)"/>
+                <circle cx="160" cy="160" r="134" fill="none" stroke="url(#brassBezel)" stroke-width="10"/>
+                <circle cx="160" cy="160" r="120" fill="#1C1410" fill-opacity="0.65" stroke="#B5A642" stroke-width="1.5" stroke-dasharray="3 6"/>
+
+                <g class="gear-spin" style="transform-origin: 160px 160px;">
+                  <circle cx="160" cy="160" r="90" fill="none" stroke="#B5A642" stroke-width="6"/>
+                  <g stroke="#B5A642" stroke-width="8">
+                    <line x1="160" y1="54" x2="160" y2="70"/><line x1="160" y1="250" x2="160" y2="266"/>
+                    <line x1="54" y1="160" x2="70" y2="160"/><line x1="250" y1="160" x2="266" y2="160"/>
+                    <line x1="85" y1="85" x2="97" y2="97"/><line x1="223" y1="223" x2="235" y2="235"/>
+                    <line x1="235" y1="85" x2="223" y2="97"/><line x1="97" y1="223" x2="85" y2="235"/>
+                  </g>
+                  <g stroke="#B87333" stroke-width="4">
+                    <line x1="160" y1="72" x2="160" y2="248"/><line x1="72" y1="160" x2="248" y2="160"/>
+                    <line x1="98" y1="98" x2="222" y2="222"/><line x1="222" y1="98" x2="98" y2="222"/>
+                  </g>
+                </g>
+
+                <g class="gear-spin-reverse" style="transform-origin: 215px 115px;">
+                  <circle cx="215" cy="115" r="30" fill="#5C0000" fill-opacity="0.85" stroke="#B87333" stroke-width="4"/>
+                  <g stroke="#B87333" stroke-width="5">
+                    <line x1="215" y1="78" x2="215" y2="88"/><line x1="215" y1="142" x2="215" y2="152"/>
+                    <line x1="178" y1="115" x2="188" y2="115"/><line x1="242" y1="115" x2="252" y2="115"/>
+                  </g>
+                  <circle cx="215" cy="115" r="8" fill="#FFFFF0"/>
+                </g>
+
+                <circle cx="160" cy="160" r="34" fill="#5C0000" stroke="url(#brassBezel)" stroke-width="4"/>
+                <circle cx="160" cy="160" r="24" fill="none" stroke="#008080" stroke-width="2" stroke-dasharray="4 3"/>
+                <line id="gauge-needle" x1="160" y1="160" x2="196" y2="124" stroke="#D46A00" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="160" cy="160" r="7" fill="#FFFFF0" stroke="#704214" stroke-width="2"/>
+              </svg>
+            </div>
+
+            <div class="orrery-layer-front mt-4 bg-[#1C1410]/45 border border-[#B5A642]/50 rounded p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <label for="governor-dial" class="font-tech text-xs uppercase tracking-wider text-[#F5DEB3]">
+                  Attention Governor Mode
+                </label>
+                <span id="governor-label" class="font-tech text-xs font-bold text-[#D46A00]">BALANCED (20s)</span>
+              </div>
+              <input id="governor-dial" type="range" min="1" max="3" step="1" value="2" class="w-full cursor-pointer accent-[#D46A00]">
+              <div class="flex items-center justify-between text-[11px] font-tech text-[#F5DEB3]/80">
+                <span>DEEP WORK</span><span>NORMAL</span><span>REFLECTION</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES SECTION (Asymmetric 12-Col Bento Grid) -->
+    <section id="features" class="py-16 md:py-24">
+      <div class="max-w-[1280px] mx-auto px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 reveal-item">
+          <div>
+            <span class="font-tech text-xs uppercase tracking-[0.2em] text-[#008080] font-bold">PLATE I · COGNITIVE SUBSYSTEMS</span>
+            <h2 class="text-3xl md:text-4xl font-bold text-[#5C0000] letterpress-title mt-2">
+              Three Pillars of Sovereign Engineering
+            </h2>
+          </div>
+          <p class="text-[#704214] max-w-md">
+            Every engine reasons in isolation and reports through Kernel Commands, Queries, and immutable Events.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-7">
+          <!-- Feature 1 (7 cols) -->
+          <article class="md:col-span-7 brass-panel p-7 md:p-8 flex flex-col justify-between reveal-item">
+            <span class="rivet-dot absolute top-3 left-3"></span>
+            <span class="rivet-dot absolute top-3 right-3"></span>
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="inline-flex items-center justify-center w-12 h-12 rounded border-2 border-[#704214] bg-[#F5DEB3] text-[#5C0000]">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3"></path>
+                  </svg>
+                </span>
+                <span class="font-tech text-xs uppercase tracking-widest text-[#008080] font-medium">RFC-002 · RFC-007 · AGENCY ENGINE</span>
+              </div>
+              <h3 class="text-2xl font-bold text-[#5C0000] mb-3">State-First Agency Calibration</h3>
+              <p class="text-[#704214] measure-copy mb-6">
+                Separates multidimensional cognitive capacity (Clarity, Execution, Attention, Learning, Autonomy) from the derived observational Agency Score. Recommendations stay strictly advisory with explicit alternatives and zero penalty for refusal.
+              </p>
+            </div>
+            <div class="bg-[#F5DEB3]/60 border border-[#B5A642] rounded p-4 flex flex-wrap items-center justify-between gap-3">
+              <span class="font-tech text-xs text-[#5C0000]">ANTI-GOODHART INVARIANT (INV-008)</span>
+              <span class="font-tech text-xs text-[#008080] font-bold">218 VERIFIED TESTS</span>
+            </div>
+          </article>
+
+          <!-- Feature 2 (5 cols) -->
+          <article class="md:col-span-5 leather-mahogany leather-stitch p-7 md:p-8 flex flex-col justify-between reveal-item">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="inline-flex items-center justify-center w-12 h-12 rounded border-2 border-[#B5A642] bg-[#1C1410]/40 text-[#F5DEB3]">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path>
+                  </svg>
+                </span>
+                <span class="font-tech text-xs uppercase tracking-widest text-[#B5A642]">ARCH-001 · DATA LAYER</span>
+              </div>
+              <h3 class="text-2xl font-bold text-[#FFFFF0] mb-3">Ciphered SQLite &amp; FTS5 Graph</h3>
+              <p class="text-[#F5DEB3]/90 mb-6">
+                Zero external dependencies via Node-native <code class="font-tech text-xs">node:sqlite</code> WAL storage, atomic schema migrations, sub-100ms FTS5 knowledge retrieval, and AES-256-GCM encrypted snapshot vaults.
+              </p>
+            </div>
+            <div class="border-t border-[#B5A642]/40 pt-4 font-tech text-xs text-[#D46A00] tracking-wider uppercase">
+              INV-001 · USER OWNS EVERY BYTE
+            </div>
+          </article>
+
+          <!-- Feature 3 (12 cols) -->
+          <article class="md:col-span-12 brass-panel p-7 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center reveal-item">
+            <span class="rivet-dot absolute bottom-3 left-3"></span>
+            <span class="rivet-dot absolute bottom-3 right-3"></span>
+            <div class="lg:col-span-7 space-y-3">
+              <div class="flex items-center gap-3">
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded border-2 border-[#704214] bg-[#008080] text-[#FFFFF0]">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle>
+                    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                  </svg>
+                </span>
+                <span class="font-tech text-xs uppercase tracking-widest text-[#704214]">RFC-001 · RFC-003 · COGNITIVE KERNEL</span>
+              </div>
+              <h3 class="text-2xl font-bold text-[#5C0000]">Seven Isolated Engines Under Attention Scheduling</h3>
+              <p class="text-[#704214] measure-copy">
+                Agency, Decision, Attention, Context, Mission, Reflection, and Knowledge engines run behind a domain-agnostic orchestration Kernel with priority scheduling, passive health monitoring, and automatic SafeMode containment.
+              </p>
+            </div>
+            <div class="lg:col-span-5 bg-[#F5DEB3]/75 border-2 border-[#B87333] rounded p-4">
+              <svg viewBox="0 0 360 110" class="w-full h-auto" role="img" aria-label="Kernel Command Query Event bus schematic">
+                <line x1="40" y1="55" x2="320" y2="55" stroke="#704214" stroke-width="3" stroke-dasharray="6 4"/>
+                <circle cx="65" cy="55" r="26" fill="#FFFFF0" stroke="#B5A642" stroke-width="4" class="gear-spin" style="transform-origin: 65px 55px;"/>
+                <circle cx="65" cy="55" r="8" fill="#5C0000"/>
+                <circle cx="180" cy="55" r="32" fill="#5C0000" stroke="#B87333" stroke-width="4" class="gear-spin-reverse" style="transform-origin: 180px 55px;"/>
+                <circle cx="180" cy="55" r="10" fill="#D46A00"/>
+                <circle cx="295" cy="55" r="24" fill="#FFFFF0" stroke="#008080" stroke-width="4" class="gear-spin" style="transform-origin: 295px 55px;"/>
+                <circle cx="295" cy="55" r="7" fill="#008080"/>
+              </svg>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section id="testimonials" class="py-16 md:py-24 border-y-2 border-[#B5A642]/60 bg-[#FFFFF0]/45">
+      <div class="max-w-[1280px] mx-auto px-6">
+        <div class="mb-12 reveal-item">
+          <span class="font-tech text-xs uppercase tracking-[0.2em] text-[#008080] font-bold">PLATE II · PRACTITIONER CHRONICLES</span>
+          <h2 class="text-3xl md:text-4xl font-bold text-[#5C0000] letterpress-title mt-2">
+            Trusted by Researchers, Founders &amp; Systems Engineers
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-7 items-stretch">
+          <blockquote class="md:col-span-5 brass-panel p-7 flex flex-col justify-between reveal-item">
+            <div class="space-y-4">
+              <div class="flex items-center gap-1 text-[#D46A00]" aria-label="Five brass stars">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </div>
+              <p class="italic text-[#5C0000] text-lg">
+                &ldquo;Unlike opaque assistants that act behind closed doors, AURELIAN lays out two clear alternatives, surfaces evidence, and waits for my signature before advancing.&rdquo;
+              </p>
+            </div>
+            <footer class="mt-6 pt-4 border-t border-[#B5A642]/50 flex items-center gap-3">
+              <span class="w-10 h-10 rounded-full border-2 border-[#B5A642] bg-[#5C0000] text-[#F5DEB3] font-tech text-xs flex items-center justify-center">DR</span>
+              <div>
+                <div class="font-bold text-[#5C0000]">Dr. Alistair Vance</div>
+                <div class="font-tech text-[11px] text-[#704214]">PRINCIPAL SYSTEMS RESEARCHER</div>
+              </div>
+            </footer>
+          </blockquote>
+
+          <blockquote class="md:col-span-7 brass-panel p-7 flex flex-col justify-between reveal-item">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="font-tech text-xs uppercase tracking-widest text-[#008080]">LOCAL-FIRST KNOWLEDGE ARCHIVE</span>
+                <svg class="w-6 h-6 text-[#B87333]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>
+              </div>
+              <p class="italic text-[#5C0000] text-lg">
+                &ldquo;Having Reflections promote distilled lessons straight into an FTS5 Knowledge Graph—without losing offline privacy or shipping a single byte to external clouds—changed how our lab preserves institutional judgment.&rdquo;
+              </p>
+            </div>
+            <footer class="mt-6 pt-4 border-t border-[#B5A642]/50 flex items-center gap-3">
+              <span class="w-10 h-10 rounded-full border-2 border-[#B5A642] bg-[#008080] text-[#FFFFF0] font-tech text-xs flex items-center justify-center">EL</span>
+              <div>
+                <div class="font-bold text-[#5C0000]">Clara Lindqvist</div>
+                <div class="font-tech text-[11px] text-[#704214]">DIRECTOR, NORDIC COGNITIVE LABS</div>
+              </div>
+            </footer>
+          </blockquote>
+
+          <blockquote class="md:col-span-12 leather-mahogany leather-stitch p-7 flex flex-col md:flex-row md:items-center justify-between gap-6 reveal-item">
+            <p class="italic text-[#F5DEB3] text-lg max-w-3xl">
+              &ldquo;Attention deferral inside the Kernel itself means background telemetry waits cleanly whenever I enter Deep Work mode. Zero notifications stealing focus.&rdquo;
+            </p>
+            <footer class="flex items-center gap-3 shrink-0">
+              <span class="w-11 h-11 rounded-full border-2 border-[#B5A642] bg-[#B87333] text-[#FFFFF0] font-tech text-xs flex items-center justify-center">MS</span>
+              <div>
+                <div class="font-bold text-[#FFFFF0]">Marcus Sterling</div>
+                <div class="font-tech text-[11px] text-[#B5A642]">FOUNDER, STERLING QUANTITATIVE</div>
+              </div>
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING / CHARTERS SECTION (3 Tiers, Middle Highlighted) -->
+    <section id="pricing" class="py-16 md:py-24">
+      <div class="max-w-[1280px] mx-auto px-6">
+        <div class="text-center max-w-2xl mx-auto mb-12 space-y-4 reveal-item">
+          <span class="font-tech text-xs uppercase tracking-[0.2em] text-[#008080] font-bold">PLATE III · DISTRIBUTION CHARTERS</span>
+          <h2 class="text-3xl md:text-4xl font-bold text-[#5C0000] letterpress-title">
+            Sovereign Ownership From Day One
+          </h2>
+          <div class="inline-flex items-center gap-3 p-1.5 rounded-lg border-2 border-[#B5A642] bg-[#FFFFF0]">
+            <button id="bill-monthly" type="button" class="cursor-pointer transition-all px-4 py-1.5 rounded font-tech text-xs font-bold bg-[#5C0000] text-[#F5DEB3]">MONTHLY</button>
+            <button id="bill-annual" type="button" class="cursor-pointer transition-all px-4 py-1.5 rounded font-tech text-xs font-bold text-[#5C0000] hover:bg-[#F5DEB3]">ANNUAL (SAVE 20%)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-7 pricing-asymmetric">
+          <!-- Tier 1: Sovereign Local -->
+          <div class="brass-panel p-7 flex flex-col justify-between reveal-item">
+            <div>
+              <div class="font-tech text-xs uppercase tracking-widest text-[#704214] mb-2">OPEN LOCAL-FIRST CORE</div>
+              <h3 class="text-2xl font-bold text-[#5C0000] mb-1">Sovereign Local</h3>
+              <p class="text-sm text-[#704214] mb-5">Complete offline Cognitive OS running strictly on your own machine.</p>
+              <div class="font-tech text-4xl font-bold text-[#5C0000] mb-6">
+                <span class="price-val" data-monthly="0" data-annual="0">$0</span>
+                <span class="text-sm font-normal text-[#704214]">/ forever</span>
+              </div>
+              <ul class="space-y-3 text-sm text-[#5C0000] mb-8">
+                <li class="flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-[#008080] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Full Cognitive Kernel &amp; all 7 Alpha 0.5 engines</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-[#008080] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Local SQLite WAL + FTS5 + AES-256-GCM vaults</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-[#008080] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Zero telemetry &amp; zero cloud dependencies</span>
+                </li>
+              </ul>
+            </div>
+            <a href="../src/web/index.html" data-console-link class="btn-brass-secondary text-center block">Run Local Console</a>
+          </div>
+
+          <!-- Tier 2: HIGHLIGHTED MIDDLE TIER -->
+          <div class="leather-mahogany leather-stitch p-8 flex flex-col justify-between gaslamp-glow lg:-translate-y-3 reveal-item">
+            <span class="rivet-dot absolute top-3 left-3"></span>
+            <span class="rivet-dot absolute top-3 right-3"></span>
+            <span class="rivet-dot absolute bottom-3 left-3"></span>
+            <span class="rivet-dot absolute bottom-3 right-3"></span>
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-tech text-xs uppercase tracking-widest text-[#B5A642]">AUGMENTED STUDIO</span>
+                <span class="font-tech text-[10px] font-bold uppercase px-2.5 py-1 rounded bg-[#D46A00] text-[#FFFFF0]">MOST COMMISSIONED</span>
+              </div>
+              <h3 class="text-3xl font-bold text-[#FFFFF0] mb-1">Artificer Edition</h3>
+              <p class="text-sm text-[#F5DEB3]/85 mb-5">Multi-device encrypted sync relays &amp; Chronicle intelligence modules.</p>
+              <div class="font-tech text-5xl font-bold text-[#B5A642] mb-6">
+                <span class="price-val" data-monthly="19" data-annual="15">$19</span>
+                <span class="text-sm font-normal text-[#F5DEB3]/80">/ month</span>
+              </div>
+              <ul class="space-y-3 text-sm text-[#F5DEB3] mb-8">
+                <li class="flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-[#D46A00] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Everything in Sovereign Local</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-[#D46A00] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>End-to-end encrypted `_sync_changelog` multi-device relay</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-[#D46A00] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Chronicle Finance, Research &amp; Health packs</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-[#D46A00] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Pluggable local Ollama &amp; optional AI Council connectors</span>
+                </li>
+              </ul>
+            </div>
+            <a href="#dispatch" class="btn-brass-primary text-center block">Commission Artificer Charter</a>
+          </div>
+
+          <!-- Tier 3: Guild Self-Hosted -->
+          <div class="brass-panel p-7 flex flex-col justify-between reveal-item" style="border-color: var(--copper-steampunk);">
+            <div>
+              <div class="font-tech text-xs uppercase tracking-widest text-[#008080] mb-2">INSTITUTIONAL DEPLOYMENT</div>
+              <h3 class="text-2xl font-bold text-[#5C0000] mb-1">Guild Self-Hosted</h3>
+              <p class="text-sm text-[#704214] mb-5">Air-gapped sync infrastructure &amp; custom ONT-001 ontologies for research teams.</p>
+              <div class="font-tech text-4xl font-bold text-[#5C0000] mb-6">
+                <span class="price-val" data-monthly="64" data-annual="51">$64</span>
+                <span class="text-sm font-normal text-[#704214]">/ month</span>
+              </div>
+              <ul class="space-y-3 text-sm text-[#5C0000] mb-8">
+                <li class="flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-[#008080] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Self-hosted encrypted synchronization nodes</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-[#008080] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Custom domain engines &amp; signed plugin verification</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-[#008080] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Dedicated architecture review &amp; support</span>
+                </li>
+              </ul>
+            </div>
+            <a href="#dispatch" class="btn-brass-secondary text-center block">Request Guild Charter</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section id="dispatch" class="py-16 md:py-24">
+      <div class="max-w-[1280px] mx-auto px-6">
+        <div class="brass-panel p-8 md:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center reveal-item">
+          <div class="lg:col-span-6 space-y-4">
+            <span class="font-tech text-xs uppercase tracking-[0.2em] text-[#D46A00] font-bold">FINAL DISPATCH · ENGAGE THE KERNEL</span>
+            <h2 class="text-3xl md:text-4xl font-bold text-[#5C0000] letterpress-title">
+              Ready to Instrument Your Thinking in Brass?
+            </h2>
+            <p class="text-[#704214] measure-copy">
+              Register your workshop post to receive architecture specifications, release dispatches, or jump straight into your local AURELIAN OS console.
+            </p>
+          </div>
+
+          <form id="commission-form" class="lg:col-span-6 space-y-4" novalidate>
+            <div>
+              <label for="guild-email" class="block font-tech text-xs uppercase tracking-wider text-[#5C0000] font-medium mb-1.5">
+                Artificer Telegraph Address
+              </label>
+              <input id="guild-email" name="email" type="email" placeholder="artificer@aurelian-guild.org" class="steampunk-input" required>
+              <p id="email-error" class="hidden font-tech text-xs text-[#5C0000] mt-1 font-medium"></p>
+            </div>
+            <div>
+              <label for="guild-charter" class="block font-tech text-xs uppercase tracking-wider text-[#5C0000] font-medium mb-1.5">
+                Preferred Charter Tier
+              </label>
+              <input id="guild-charter" name="charter" type="text" placeholder="Sovereign Local / Artificer Edition / Guild" class="steampunk-input">
+            </div>
+            <button type="submit" class="btn-brass-primary w-full inline-flex items-center justify-center gap-2 text-base">
+              <span>Dispatch Commission Request</span>
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="leather-mahogany border-t-4 border-[#B5A642] rounded-none pt-14 pb-10 mt-10">
+    <div class="max-w-[1280px] mx-auto px-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-10 border-b border-[#B5A642]/35">
+        <div class="lg:col-span-4 space-y-3">
+          <div class="flex items-center gap-2.5">
+            <svg class="w-6 h-6 text-[#B5A642]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+            <span class="text-xl font-bold tracking-wide text-[#FFFFF0]">AURELIAN OS</span>
+          </div>
+          <p class="text-sm text-[#F5DEB3]/80 max-w-xs">
+            A Cognitive Operating System engineered to compound human agency through local-first software architecture.
+          </p>
+          <div class="flex items-center gap-3 pt-2">
+            <a href="#top" aria-label="AURELIAN OS GitHub" class="cursor-pointer transition-all p-2 rounded border border-[#B5A642]/50 text-[#F5DEB3] hover:bg-[#B5A642] hover:text-[#1C1410]">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+            </a>
+            <a href="#top" aria-label="AURELIAN OS Telegraph" class="cursor-pointer transition-all p-2 rounded border border-[#B5A642]/50 text-[#F5DEB3] hover:bg-[#B5A642] hover:text-[#1C1410]">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>
+            </a>
+            <a href="#top" aria-label="AURELIAN OS Guild Network" class="cursor-pointer transition-all p-2 rounded border border-[#B5A642]/50 text-[#F5DEB3] hover:bg-[#B5A642] hover:text-[#1C1410]">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <a href="mailto:dispatch@aurelian-os.local" aria-label="Direct Telegraph Mail" class="cursor-pointer transition-all p-2 rounded border border-[#B5A642]/50 text-[#F5DEB3] hover:bg-[#B5A642] hover:text-[#1C1410]">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-2 space-y-2.5 text-sm">
+          <h4 class="font-tech text-xs uppercase tracking-widest text-[#B5A642] mb-3">Secondary Nav</h4>
+          <a href="#features" class="block cursor-pointer transition-all text-[#F5DEB3]/85 hover:text-[#FFFFF0]">Cognitive Engines</a>
+          <a href="#testimonials" class="block cursor-pointer transition-all text-[#F5DEB3]/85 hover:text-[#FFFFF0]">Practitioners</a>
+          <a href="#pricing" class="block cursor-pointer transition-all text-[#F5DEB3]/85 hover:text-[#FFFFF0]">Distribution Charters</a>
+          <a href="../src/web/index.html" data-console-link class="block cursor-pointer transition-all text-[#F5DEB3]/85 hover:text-[#FFFFF0]">Live OS Console</a>
+        </div>
+
+        <div class="lg:col-span-3 space-y-2.5 text-sm">
+          <h4 class="font-tech text-xs uppercase tracking-widest text-[#B5A642] mb-3">Governance &amp; Legal</h4>
+          <a href="#privacy-policy" class="block cursor-pointer transition-all text-[#F5DEB3]/85 hover:text-[#FFFFF0]">Privacy Policy (INV-001 Local Custody)</a>
+          <a href="#terms-of-use" class="block cursor-pointer transition-all text-[#F5DEB3]/85 hover:text-[#FFFFF0]">Terms of Use &amp; Open Charter</a>
+          <a href="mailto:dispatch@aurelian-os.local" class="block cursor-pointer transition-all text-[#F5DEB3]/85 hover:text-[#FFFFF0]">dispatch@aurelian-os.local</a>
+          <span class="block font-tech text-xs text-[#F5DEB3]/65">SPEC: MSS v1.0 · RFC-001..009</span>
+        </div>
+
+        <div class="lg:col-span-3 space-y-2.5 text-sm">
+          <h4 class="font-tech text-xs uppercase tracking-widest text-[#B5A642] mb-3">Architecture Index</h4>
+          <a href="#features" class="block cursor-pointer transition-all text-[#F5DEB3]/85 hover:text-[#FFFFF0]">Cognitive Kernel Orchestration</a>
+          <a href="#features" class="block cursor-pointer transition-all text-[#F5DEB3]/85 hover:text-[#FFFFF0]">Agency Score Calibration Model</a>
+          <a href="#features" class="block cursor-pointer transition-all text-[#F5DEB3]/85 hover:text-[#FFFFF0]">Local-First SQLite FTS5 Graph</a>
+          <a href="#pricing" class="block cursor-pointer transition-all text-[#F5DEB3]/85 hover:text-[#FFFFF0]">Agency Over Automation (ADR-003)</a>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 font-tech text-xs text-[#F5DEB3]/75">
+        <p>Copyright &copy; 2026 AURELIAN OS Project. All Rights Reserved.</p>
+        <p>AGENCY OVER AUTOMATION · LOCAL FIRST</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="dispatch-toast" class="brass-toast brass-panel p-4 opacity-0 pointer-events-none translate-y-4" role="status" aria-live="polite">
+    <div class="font-tech text-xs font-bold uppercase text-[#008080]">Commission Queued</div>
+    <p id="toast-message" class="text-sm text-[#5C0000] mt-1"></p>
+  </div>
+
+  <script>
+    (function () {
+      if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+        document.querySelectorAll('[data-console-link]').forEach(function (link) {
+          link.setAttribute('href', '/');
+        });
+      }
+
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileNav = document.getElementById('mobile-nav');
+      mobileBtn.addEventListener('click', function () {
+        const open = !mobileNav.classList.contains('hidden');
+        mobileNav.classList.toggle('hidden', open);
+        mobileBtn.setAttribute('aria-expanded', String(!open));
+      });
+
+      const dial = document.getElementById('governor-dial');
+      const label = document.getElementById('governor-label');
+      const scoreOut = document.getElementById('hero-score-readout');
+      const modeOut = document.getElementById('hero-mode-readout');
+      const needle = document.getElementById('gauge-needle');
+      const modes = {
+        '1': { label: 'DEEP WORK (32s)', duration: '32s', score: '84 PTS', mode: 'DEEP WORK', x2: '198', y2: '116' },
+        '2': { label: 'BALANCED (20s)', duration: '20s', score: '78 PTS', mode: 'NORMAL', x2: '196', y2: '124' },
+        '3': { label: 'REFLECTION (10s)', duration: '10s', score: '81 PTS', mode: 'REFLECTION', x2: '140', y2: '120' }
+      };
+      dial.addEventListener('input', function () {
+        const cfg = modes[dial.value] || modes['2'];
+        document.documentElement.style.setProperty('--gear-animation-duration', cfg.duration);
+        label.textContent = cfg.label;
+        scoreOut.textContent = cfg.score;
+        modeOut.textContent = cfg.mode;
+        needle.setAttribute('x2', cfg.x2);
+        needle.setAttribute('y2', cfg.y2);
+      });
+
+      const btnMonthly = document.getElementById('bill-monthly');
+      const btnAnnual = document.getElementById('bill-annual');
+      const prices = document.querySelectorAll('.price-val');
+      function setBilling(mode) {
+        const annual = mode === 'annual';
+        btnMonthly.classList.toggle('bg-[#5C0000]', !annual);
+        btnMonthly.classList.toggle('text-[#F5DEB3]', !annual);
+        btnMonthly.classList.toggle('text-[#5C0000]', annual);
+        btnAnnual.classList.toggle('bg-[#5C0000]', annual);
+        btnAnnual.classList.toggle('text-[#F5DEB3]', annual);
+        btnAnnual.classList.toggle('text-[#5C0000]', !annual);
+        prices.forEach(function (el) {
+          el.textContent = '$' + el.getAttribute(annual ? 'data-annual' : 'data-monthly');
+        });
+      }
+      btnMonthly.addEventListener('click', function () { setBilling('monthly'); });
+      btnAnnual.addEventListener('click', function () { setBilling('annual'); });
+
+      const form = document.getElementById('commission-form');
+      const emailInput = document.getElementById('guild-email');
+      const emailError = document.getElementById('email-error');
+      const toast = document.getElementById('dispatch-toast');
+      const toastMsg = document.getElementById('toast-message');
+      form.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        const email = emailInput.value.trim();
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          emailError.textContent = 'Please enter a valid artificer telegraph address.';
+          emailError.classList.remove('hidden');
+          emailInput.focus();
+          return;
+        }
+        emailError.classList.add('hidden');
+        const charter = document.getElementById('guild-charter').value.trim() || 'Sovereign Local';
+        toastMsg.textContent = 'Architecture dossier queued for ' + email + ' (' + charter + ').';
+        toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+        form.reset();
+        setTimeout(function () {
+          toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+        }, 4200);
+      });
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry, idx) {
+            if (entry.isIntersecting) {
+              setTimeout(function () { entry.target.classList.add('is-visible'); }, idx * 100);
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal-item:not(.is-visible)').forEach(function (el) {
+          observer.observe(el);
+        });
+      } else {
+        document.querySelectorAll('.reveal-item').forEach(function (el) { el.classList.add('is-visible'); });
+      }
+    })();
+  </script>
+</body>
+</html>

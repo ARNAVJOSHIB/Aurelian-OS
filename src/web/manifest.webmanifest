@@ -1,0 +1,20 @@
+{
+  "name": "AURELIAN OS",
+  "short_name": "AURELIAN",
+  "description": "Local-First Cognitive Operating System for Human Agency",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F5DEB3",
+  "theme_color": "#5C0000",
+  "categories": ["utilities", "productivity"],
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='24' fill='%235C0000'/%3E%3Ccircle cx='64' cy='64' r='46' fill='%23F5DEB3' stroke='%23B5A642' stroke-width='6'/%3E%3Ccircle cx='64' cy='64' r='32' fill='none' stroke='%23704214' stroke-width='3' stroke-dasharray='6 4'/%3E%3Ccircle cx='64' cy='64' r='10' fill='%23D46A00' stroke='%235C0000' stroke-width='3'/%3E%3Cpath d='M64 22v10M64 96v10M22 64h10M96 64h10' stroke='%235C0000' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+body {
+  font-family: var(--font-steampunk);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-base);
+  color: var(--mahogany-steampunk);
+  background-color: var(--parchment-steampunk);
+  /* Self-hosted inline SVG parchment grain + sepia blueprint grid + gas-lamp glow (no external URLs) */
+  background-image:
+    radial-gradient(circle at 14% 12%, rgba(212, 106, 0, 0.16) 0%, transparent 40%),
+    radial-gradient(circle at 88% 18%, rgba(181, 166, 66, 0.2) 0%, transparent 45%),
+    linear-gradient(to right, rgba(112, 66, 20, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(112, 66, 20, 0.07) 1px, transparent 1px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.44  0 0 0 0 0.26  0 0 0 0 0.08  0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23p)'/%3E%3C/svg%3E");
+  background-size: auto, auto, 28px 28px, 28px 28px, 200px 200px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-bold);
+  text-shadow: 1px 1px 0 var(--ivory-steampunk);
+  margin: 0 0 var(--space-4) 0;
+}
+
+p {
+  max-width: 72ch;
+}
+
+.text-xxs { font-size: var(--font-size-xxs); }
+.text-xs { font-size: var(--font-size-xs); }
+.text-sm { font-size: var(--font-size-sm); }
+.text-md { font-size: var(--font-size-md); }
+.text-lg { font-size: var(--font-size-lg); }
+.text-xl { font-size: var(--font-size-xl); }
+.text-2xl { font-size: var(--font-size-2xl); }
+.text-3xl { font-size: var(--font-size-3xl); }
+.text-4xl { font-size: var(--font-size-4xl); }
+.text-display { font-size: var(--font-size-display); }
+
+.font-mono { font-family: var(--font-family-mono); }
+.font-numeric { font-family: var(--font-family-numeric); font-variant-numeric: tabular-nums; }
+.font-primary { font-family: var(--font-family-primary); }
+
+.font-regular { font-weight: var(--font-weight-regular); }
+.font-medium { font-weight: var(--font-weight-medium); }
+.font-semibold { font-weight: var(--font-weight-semibold); }
+.font-bold { font-weight: var(--font-weight-bold); }
+
+.text-primary { color: var(--color-text-primary); }
+.text-secondary { color: var(--color-text-secondary); }
+.text-muted { color: var(--color-text-muted); }
+.text-inverse { color: var(--color-text-inverse); }
+.text-accent { color: var(--color-accent); }
+
+.uppercase { text-transform: uppercase; letter-spacing: 0.06em; }
+.text-right { text-align: right; }
+
+.leading-tight { line-height: var(--line-height-tight); }
+.leading-base { line-height: var(--line-height-base); }

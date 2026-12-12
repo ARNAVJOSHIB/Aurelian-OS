@@ -8,6 +8,7 @@
     "node": ">=24.0.0"
   },
   "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/app/main.ts",
     "typecheck": "tsc --noEmit",
     "test": "node --disable-warning=ExperimentalWarning --test \"src/**/*.test.ts\"",
     "test:watch": "node --disable-warning=ExperimentalWarning --test --watch \"src/**/*.test.ts\"",

@@ -1,0 +1,33 @@
+AURELIAN OS — bundled font assets
+=================================
+
+The .woff2 files in this directory are redistributed under the SIL Open Font
+License, Version 1.1, which permits bundling and redistribution provided this
+notice is retained. They are not modified.
+
+Space Grotesk
+  Designer: Florian Karsten
+  Licence:  SIL Open Font License 1.1
+  Source:   Google Fonts (fonts.gstatic.com), via tools/fetch-fonts.mjs
+
+JetBrains Mono
+  Designer: JetBrains
+  Licence:  SIL Open Font License 1.1
+  Source:   Google Fonts (fonts.gstatic.com), via tools/fetch-fonts.mjs
+
+IM Fell English
+  Designer: Igino Marini
+  Licence:  SIL Open Font License 1.1
+  Source:   Google Fonts (fonts.gstatic.com), via tools/fetch-fonts.mjs
+
+Full licence text: https://openfontlicense.org/open-font-license-official-text/
+
+Files
+-----
+space-grotesk-latin-ext.woff2      Space Grotesk (latin-ext) — 18.5 KB
+space-grotesk-latin.woff2          Space Grotesk (latin) — 21.8 KB
+jetbrains-mono-latin-ext.woff2     JetBrains Mono (latin-ext) — 11.4 KB
+jetbrains-mono-latin.woff2         JetBrains Mono (latin) — 30.7 KB
+im-fell-english-latin.woff2        IM Fell English (latin) — 58.5 KB
+
+Regenerate with:  node tools/fetch-fonts.mjs

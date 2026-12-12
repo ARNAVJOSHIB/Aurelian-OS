@@ -1,0 +1,44 @@
+name: AURELIAN OS CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  verify:
+    name: Verify, Stress & Build (Node 24)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Install devDependencies
+        run: npm ci
+
+      - name: Verify zero runtime dependencies (ADR-004)
+        run: >-
+          node -e "const pkg = require('./package.json');
+          const deps = Object.keys(pkg.dependencies ?? {});
+          if (deps.length > 0) { console.error('Forbidden runtime dependencies:', deps); process.exit(1); }
+          console.log('Zero runtime dependencies confirmed.');"
+
+      - name: Run typecheck and full test suite
+        run: npm run verify
+
+      - name: Run stress verification
+        run: npm run stress
+
+      - name: Build distribution output
+        run: npm run build
+
+      - name: Dry-run release manifest verification
+        run: node tools/release.mjs --dry-run
