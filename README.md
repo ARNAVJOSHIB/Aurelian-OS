@@ -1,352 +1,193 @@
-# AURELIAN OS — A Cognitive Operating System
+# AURELIAN OS
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Phase-Beta%201.0-brightgreen?style=for-the-badge" alt="Phase">
-  <img src="https://img.shields.io/badge/typecheck-passing-brightgreen?style=for-the-badge" alt="Typecheck">
-  <img src="https://img.shields.io/badge/tests-217%2F218%20passing-brightgreen?style=for-the-badge" alt="Tests">
-  <img src="https://img.shields.io/badge/runtime-0%20deps-lightgrey?style=for-the-badge" alt="Zero Runtime Deps">
+  <img src="docs/screenshots/aurelian-home.png" alt="AURELIAN OS — Home dashboard: Agency Score dial, Focus Instrument, agency state and constraints" width="100%">
+</p>
+
+<h3 align="center">A local-first Cognitive Operating System for the browser.</h3>
+
+<p align="center">
+  <a href="https://github.com/ARNAVJOSHIB/Aurelian-OS/actions/workflows/ci.yml"><img src="https://github.com/ARNAVJOSHIB/Aurelian-OS/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
+  <img src="https://img.shields.io/badge/tests-251%20passing-brightgreen" alt="Tests: 251 passing">
+  <img src="https://img.shields.io/badge/runtime%20dependencies-0-blueviolet" alt="Zero runtime dependencies">
+  <img src="https://img.shields.io/badge/node-24%2B-339933?logo=node.js&logoColor=white" alt="Node 24+">
+  <img src="https://img.shields.io/badge/license-proprietary-red" alt="License: Proprietary">
 </p>
 
 <p align="center">
-  <b>A local-first Cognitive Operating System</b><br>
-  <i>Build with TypeScript, run with Node.js 24+</i>
+  <b>AURELIAN OS</b> measures and grows one thing: <b>your agency</b>.<br>
+  It is not a to-do app, not a chatbot, not a note-taking tool. It is an instrument panel for your own
+  cognition — it watches how you decide, focus, learn and reflect, scores it, and recommends interventions.<br>
+  Everything runs on your machine. No cloud. No accounts. Zero runtime dependencies.
 </p>
 
 ---
 
-## Table of Contents
+## What you are looking at
 
-- [AURELIAN OS at a Glance](#aurelian-os-at-a-glance)
-- [Live Demo](#live-demo)
-- [Architecture Overview](#architecture-overview)
-- [Key Features](#key-features)
-- [Quick Start](#quick-start)
-- [Mobile Deployment](#mobile-deployment)
-- [Development](#development)
-- [Contributing](#contributing)
-- [License](#license)
+The screenshots below are the **real running application** — captured live from `npm start`, with a demo
+dataset (a Rust-learning mission, knowledge graph, and decisions) entered through the UI itself.
 
----
+### The Agency Score — the North Star
 
-## AURELIAN OS at a Glance
+| Cognition | Home |
+|---|---|
+| ![Cognition view: capacity radar, trajectory, advisory intervention](docs/screenshots/aurelian-cognition.png) | ![Home view: agency score dial and focus instrument](docs/screenshots/aurelian-home.png) |
+| **Five-dimension Capacity Radar (RFC-007)** — Clarity, Execution, Attention, Energy, Alignment. The Advisory engine recommends interventions (e.g. *"Protect Uninterrupted Deep-Work Block"*) which you Accept or Reject — the machine proposes, **you** decide. | **The main dial** — Agency Score with confidence, the Focus Instrument for protected deep-work sessions, live agency state (dimensions active), and current constraints derived from your own observations. |
 
-| Aspect | Status |
-|--------|--------|
-| **Phase** | Beta 1.0 Complete |
-| **Kernel** | Cognitive Kernel v1.0 |
-| **Services** | 7 platform services |
-| **Engines** | 15 cognitive engines |
-| **Storage** | SQLite + In-Memory |
-| **Security** | AuthManager, AuditLog, SecretVault |
-| **Sync** | HLC-based, local-first |
-| **AI Layer** | OpenAI-compatible HTTP provider |
-| **Platform** | PWA, PWA manifest, Service Worker |
-| **Runtime Deps** | Zero (Zero-dependency design per ADR-004) |
+### Execution and Knowledge
 
----
+| Execution | Knowledge |
+|---|---|
+| ![Execution view: missions, projects, tasks hierarchy](docs/screenshots/aurelian-execution.png) | ![Knowledge view: graph visualization and FTS5 search](docs/screenshots/aurelian-knowledge.png) |
+| **Missions → Projects → Tasks** hierarchy. Completing a task automatically feeds an *execution observation* into the Agency Engine — the workflow bus is the point, not the task list. | **Knowledge graph** with SQLite FTS5 full-text search. Reflections can be promoted into knowledge items; the graph links concepts so lessons compound instead of scattering. |
 
-## Live Demo
+### Decisions, Reflection, System
 
-> **Status**: The local HTTP server is available on `http://localhost:4100` when running `npm start`.
+| Decisions | Reflect |
+|---|---|
+| ![Decisions view: decision register with alternatives](docs/screenshots/aurelian-decisions.png) | ![Reflect view: reflection log with promote-to-knowledge](docs/screenshots/aurelian-reflect.png) |
+| **Decision register (ADR-003)** — every decision requires ≥2 alternatives, gets committed, and can later be *reviewed* with a quality score. Decision reviews feed the Agency Score's clarity dimension. | **Reflection log** — record expected vs. actual outcomes, extract lessons, and promote them straight into the Knowledge graph with one click. |
 
-### Web Interfaces
-
-| Interface | URL | Description |
-|-----------|-----|-------------|
-| **Local Console (PWA)** | `http://localhost:4100` | Full dashboard with Neural, Cognition, Execution, Knowledge, Decisions, Reflect, System views |
-| **Charter Landing Page** | `site/index.html` | Steampunk Vitoriano design — open directly in browser |
-
-### Screenshots
-
-> Screenshots are generated from the live console. Start the server with `npm start` to view.
-
-| Dashboard | Observability | Missions |
-|-----------|---------------|----------|
-| Neural network + Agency Score | Kernel metrics & health | Hierarchical task tracking |
-
+| System |
+|---|
+| ![System view: kernel status, event stream, registry health](docs/screenshots/aurelian-system.png) |
+| **The kernel, exposed** — live status (`READY · HEALTHY`), command/query/event counters, the 7 services and 15 engines with per-component health, and the real-time event stream (SSE). Nothing about the machine is hidden from you. |
 
 ---
 
-## Architecture Overview
+## The architecture in one minute
 
 ```
-┌─────────────────────────────────────────────────────────────────────┐
-│                        AURELIAN OS ARCHITECTURE                     │
-├─────────────────────────────────────────────────────────────────────┤
-│  ┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐    │
-│  │   Presentation  │  │   Interaction   │  │  Application    │    │
-│  │   Tier (PWA)    │  │     Tier        │  │   Layer         │    │
-│  │                 │  │                 │  │                 │    │
-│  │  HTTP Server    │◄─►│ AurelianRuntime │◄─►│   Engines       │    │
-│  │  SSE Events     │  │  HttpServer     │  │  (15 engines)   │    │
-│  └─────────────────┘  └─────────────────┘  └─────────────────┘    │
-│                               │         │                          │
-│                               ▼         ▼                          │
-│                    ┌───────────────────────────────┐               │
-│                    │        Cognitive Kernel         │               │
-│                    │                               │               │
-│                    │  • CommandBus  • EventBus     │               │
-│                    │  • QueryBus    • Registry     │               │
-│                    │  • Lifecycle   • Monitoring   │               │
-│                    └───────────────────────────────┘               │
-│                               │                                  │
-│          ┌────────────────────┼────────────────────┐              │
-│          ▼                    ▼                    ▼              │
-│   ┌─────────────┐   ┌─────────────┐   ┌─────────────┐            │
-│   │  Services   │   │   Storage   │   │   Security  │            │
-│   │             │   │             │   │             │            │
-│   │• AuthMgr    │   │• Sqlite     │   │• AuthMgr    │            │
-│   │• AuditLog   │   │• InMemory   │   │• AuditLog   │            │
-│   │• SyncSvc    │   │• FTS5 Index │   │• Vault      │            │
-│   │• PluginMgr  │   │• CryptoVault│   │             │            │
-│   │• MemorySvc  │   │             │   │             │            │
-│   │• AiService  │   │             │   │             │            │
-│   └─────────────┘   └─────────────┘   └─────────────┘            │
-└─────────────────────────────────────────────────────────────────────┘
+  Browser (PWA, Steampunk Vitoriano UI)
+     │  HTTP + SSE
+     ▼
+  HttpServer  ──►  AurelianRuntime  ──►  15 Engines
+                          │
+                          ▼
+                  ┌─────────────────┐
+                  │ Cognitive Kernel │   Commands · Queries · Events
+                  │  (domain-agnostic)│   ← the only 3 primitives
+                  └─────────────────┘
+                          │
+        ┌─────────────────┼──────────────────┐
+        ▼                 ▼                  ▼
+   7 Services        SQLite (node:sqlite)  Chronicles
+   auth · audit ·    FTS5 · migrations ·   cross-engine workflows
+   plugins · sync ·  AES-256-GCM vault     (mission→agency, etc.)
+   memory · AI · storage
 ```
 
-### Communication Primitives (3 only, per RFC-001)
+Three rules the codebase actually enforces (there are tests that fail the build if you break them):
 
-| Primitive | Purpose | Direction |
-|-----------|---------|-----------|
-| `Command` | State-changing operations | Request → Response |
-| `Query` | Read-only data access | Request → Response |
-| `Event` | Immutable facts about completed actions | Fire-and-forget |
+1. **Kernel purity** — `src/kernel/` contains zero domain imports. It orchestrates; it knows nothing about finance, health, or knowledge.
+2. **Three primitives only** — Commands (state-changing), Queries (read-only), Events (immutable facts). No fourth mechanism exists.
+3. **Zero runtime dependencies** — everything is Node.js builtins + TypeScript. `npm ci` installs 2 dev deps (`typescript`, `@types/node`) and nothing else.
+
+### The 15 engines
+
+| Cognition | Workflow | Domain | Infrastructure |
+|---|---|---|---|
+| Agency | Mission | Finance | Rules |
+| Decision | Reflection | Health | Simulation |
+| Attention | Knowledge | Relationship | |
+| Context | Learning | Identity | |
+| | Evolution | | |
+
+### The 7 services
+
+`Storage` (SQLite/in-memory) · `AI` (OpenAI-compatible HTTP, local-first) · `Memory` (episodic recall) · `Auth` (scrypt + HMAC tokens + RBAC) · `Audit` (append-only log) · `Plugins` (manifest + capability permissions + marketplace) · `Sync` (Hybrid Logical Clocks, outbox, conflict policy)
 
 ---
 
-## Key Features
-
-### Core Engines (15 Total)
-
-| Engine | Category | Purpose |
-|--------|----------|---------|
-| Agency | Cognition | Observation → Assessment → Intervention |
-| Decision | Cognition | Multi-criteria deliberation and review |
-| Attention | Cognition | Focus sessions, attention budgeting |
-| Context | Cognition | Cognitive operating modes |
-| Knowledge | Storage | Graph, FTS5 search, embeddings |
-| Learning | Storage | Topics, practice sessions, recall reviews |
-| Mission | Workflow | Projects, missions, tasks, status tracking |
-| Reflection | Storage | Journaling, lessons, principle extraction |
-| Evolution | Storage | Experiments, habits, fitness tracking |
-| Health | Storage | Metrics, recovery cycles, vitals tracking |
-| Finance | Domain | Entries, reserves, runway monitoring |
-| Relationship | Domain | Contact network, relationship tracking |
-| Identity | Domain | Core values, alignment checks |
-| Rules | Infrastructure | Operating rules, evaluations |
-| Simulation | Infrastructure | Experiment simulations |
-
-### AI Integration
-
-- **HttpAiProvider**: OpenAI-compatible HTTP endpoints (Ollama, LM Studio, llama.cpp)
-- **PromptAssembler**: Composable prompt templates with variable interpolation
-- **AiToolRegistry**: Schema-validated function calling
-- **AiCouncil**: Multi-model deliberation with voting strategies
-- **MemoryService**: Conversation history and semantic recall
-
-### Security
-
-```typescript
-// Scrypt-based identity enrollment
-await authManager.enroll('passphrase');
-
-// HMAC-SHA256 session tokens with RBAC scopes
-const token = authManager.issueToken('user-id', ['read', 'write'], 3600000);
-
-// AES-256-GCM encrypted secrets
-await secretVault.setSecret('api-key', plaintext, passphrase);
-```
-
-### Synchronization
-
-```
-┌─────────────┐     HLC     ┌─────────────┐
-│  Local DB   │◄───────────►│   Peers     │
-│             │   Changes  │             │
-│ • journal   │            │ • device_id │
-│ • outbox    │            │ • watermarks│
-│ • conflicts │            │ • merge     │
-└─────────────┘            └─────────────┘
-```
-
----
-
-## Quick Start
-
-### Prerequisites
-
-- **Node.js**: 24.x (LTS)
-- **npm**: 10.x+
-
-### Installation
+## Run it
 
 ```bash
 git clone https://github.com/ARNAVJOSHIB/Aurelian-OS.git
 cd Aurelian-OS
 npm ci
-```
-
-### Run Locally
-
-```bash
 npm start
-# Server starts at http://localhost:4100
 ```
 
-### Verify Installation
+Open **http://localhost:4100**. That's the whole setup — no database server, no API keys, no cloud account.
+
+Optional environment:
 
 ```bash
-npm run verify    # Typecheck + 217 tests
-npm run stress    # Load/stress testing
-npm run build     # TypeScript compilation
+PORT=4100                          # listen port
+AURELIAN_DB=./data/aurelian.db    # SQLite file (default: ./.aurelian/aurelian.db)
+AURELIAN_AI_ENDPOINT=http://localhost:11434/v1   # local Ollama / LM Studio / llama.cpp
+AURELIAN_AI_MODEL=llama3.1:8b
+AURELIAN_AUTH_MODE=token-required  # default: open-local
 ```
 
-### CLI Usage
+### Verify (what CI runs)
 
 ```bash
-# View help
-npm run cli -- --help
-
-# Snapshot current state
-npm run cli -- snapshot
-
-# Backup encrypted
-npm run cli -- backup --passphrase "your-passphrase"
+npm run verify   # typecheck + all 251 tests
+npm run stress   # 1000 commands / 500 queries / 500 events live scenario
+npm run build    # dist output
 ```
 
 ---
 
-## Mobile Deployment
+## Verification status (real numbers, last full run)
 
-### Option A: Termux (Zero Changes)
+| Gate | Result |
+|---|---|
+| `npm run typecheck` | ✅ 0 errors |
+| `npm test` | ✅ **251 / 251** (unit + integration + stress + performance budgets) |
+| `npm run stress` | ✅ 1000 cmds, 500 queries, 50 crashes contained, 0 refused |
+| `npm run build` | ✅ compiles clean |
+| Architectural boundary test | ✅ kernel purity enforced in CI |
 
-```bash
-# Android 11+ with Termux from F-Droid
-pkg install nodejs-lts git
-git clone https://github.com/ARNAVJOSHIB/Aurelian-OS.git
-cd Aurelian-OS
-npm ci
-npm start
-# Open http://localhost:4100 in Android browser
+Stress scenario output (real):
+
 ```
-
-### Option B: React Native Wrapper
-
-1. Create wrapper app that:
-   - Hosts Node.js server as bundled process
-   - WebView loads `http://localhost:4100`
-   - Accesses file system via react-native-fs
-
-2. Example structure:
+commands  1000 processed, 100 failed (intentional 5% graceful + 5% crashes)
+queries    500 processed, 0 failed
+events    1511 published, 0 delivery failures
+engines      3 registered, 50 crashes contained
+heap used  13.98 MB
 ```
-AurelianMobile/
-├── app/           # React Native shell
-├── node_modules/  # Bundled Node.js
-├── aurelian/      # Copied src/ and package.json
-└── android-entrypoint.swift  # Native server launcher
-```
-
-### Option C: PWA Installation
-
-Open `http://localhost:4100` in any modern browser → "Add to Home Screen" for standalone app icon (iOS/Android Chrome).
 
 ---
 
-## Development
+## Documentation
 
-### Project Structure
-
-```
-f:\Aurelian OS/
-├── src/
-│   ├── app/              # Main entry point (main.ts)
-│   ├── cli/              # Aurelian CLI (aurelian.ts)
-│   ├── engines/          # 15 cognitive engines
-│   ├── interaction/      # HttpServer, AurelianRuntime
-│   ├── kernel/           # Cognitive Kernel core
-│   ├── plugins/          # Plugin platform, Marketplace
-│   ├── security/         # Auth, Audit, Vault
-│   ├── services/         # AiService, MemoryService, StorageService
-│   ├── storage/          # SQLite, In-Memory repositories
-│   ├── web/              # PWA frontend
-│   └── ...
-├── docs/
-│   ├── PLATFORM_BIBLE.md
-│   ├── USER_GUIDE.md
-│   └── DEVELOPER_SDK.md
-└── tools/
-    ├── release.mjs
-    └── install-desktop.mjs
-```
-
-### Test Suite
-
-| Suite | Files | Status |
-|-------|-------|--------|
-| Unit | `src/tests/unit/*.ts` | 150 tests |
-| Integration | `src/tests/integration/*.ts` | 60 tests |
-| Stress | `src/tests/stress/*.ts` | 3 tests |
-| **Total** | | **217 passing** |
-
-### Architecture Decisions
-
-| ADR | Title | Status |
-|-----|-------|--------|
-| ADR-001 | Why a Human Operating System | Approved |
-| ADR-002 | Why Local First | Approved |
-| ADR-003 | Why Agency Over Automation | Approved |
-| ADR-004 | Zero-Dependency Node-Native Runtime | Approved |
-
-### Design Language
-
-- **Tokens**: `--brass-steampunk: #B5A642`, `--mahogany-steampunk: #5C0000`, `--parchment-steampunk: #F5DEB3`
-- **Fonts**: IM Fell English (body), JetBrainsMono (code)
-- **Motion**: GSAP, Lottie, CSS Transitions
-- **Visuals**: SVG illustrations, rotating gears, gas lamp glows
+| Doc | Contents |
+|---|---|
+| [AGENTS.md](AGENTS.md) | The engineering charter — read this first |
+| [PROGRESS.md](PROGRESS.md) | Phase-by-phase ledger, Phases 0–20, with honest deferrals |
+| [Roadmap.md](Roadmap.md) | Vertical-slice progress + local AI hookup guide |
+| [ARCHITECTURE_REVIEW.md](ARCHITECTURE_REVIEW.md) | Full architecture review (strengths, debt, risks) |
+| [docs/PLATFORM_BIBLE.md](docs/PLATFORM_BIBLE.md) | Design language, philosophy, writing standards |
+| [docs/USER_GUIDE.md](docs/USER_GUIDE.md) | Getting started, concepts, workflows |
+| [decisions/adrs/](decisions/adrs/) | ADR-001 … ADR-008 |
 
 ---
 
-## Contributing
+## Running on Android (remote access)
 
-1. Fork the repository
-2. Create a feature branch
-3. Run tests locally: `npm test`
-4. Ensure typecheck passes: `npx tsc --noEmit`
-5. Submit a Pull Request
+The whole OS is a local HTTP server + PWA, so there are three honest paths:
 
-### Branch Strategy
+1. **Termux (today, zero code changes)** — `pkg install nodejs-lts git`, clone, `npm ci && npm start`, open `http://localhost:4100`, "Add to Home Screen" for a standalone PWA.
+2. **Remote access to your PC** — expose `npm start` via Tailscale/WireGuard and open it from your phone; the PWA installs the same way. Auth tokens (`AURELIAN_AUTH_MODE=token-required`) are recommended.
+3. **Native shell (future)** — a WebView wrapper running the Node runtime on-device. Deliberately deferred per ADR-004 until the cognitive model is proven; network sync transport is likewise deferred (the HLC ledger + outbox are built, the wire protocol is not).
 
-```
-main           # Production release branch
-└── feature/*  # Feature development (short-lived)
-└── docs/*     # Documentation updates
-```
+---
 
-### Code Review Checklist
+## Project status
 
-- [ ] No runtime dependencies added
-- [ ] Kernel purity preserved (no domain imports in `src/kernel/`)
-- [ ] Engine isolation maintained (no cross-engine imports)
-- [ ] Tests written for new functionality
-- [ ] Documentation updated
+- **Beta 1.0** — all 20 phases implemented: kernel, 15 engines, AI layer, chronicles, plugins, security, sync core, CLI/SDK, PWA, ops, docs.
+- **Deferred on purpose** (not missing, postponed by decision): native mobile/desktop binaries, cloud sync transport, marketplace hosting.
+- One known limitation: the CI performance-budget test is wall-clock sensitive and can flake on loaded runners; it passes with margin locally (24 ms against a 100 ms budget).
 
 ---
 
 ## License
 
-MIT — See [LICENSE](LICENSE) for details.
+**Proprietary — All Rights Reserved.** © 2026 ARNAVJOSHIB.
 
----
-
-## Credits
-
-- **Concept & Architecture**: Built using the Ponytail rebuild philosophy — delete before you add
-- **Design System**: Steampunk Vitoriano visual language
-- **Inspired by**: Jules Verne, H.G. Wells, Claude Shannon, Alan Kay
-
----
-
-<p align="center">
-  <code>AURELIAN OS — Building Human Agency, One Kernel Cycle at a Time</code>
-</p>
+This repository is public for **viewing and reference only**. You may not copy, use, modify, or
+distribute the code without the owner's prior written permission. See [LICENSE](LICENSE).

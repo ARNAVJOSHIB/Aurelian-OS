@@ -1,21 +1,51 @@
-MIT License
+AURELIAN OS — PROPRIETARY SOFTWARE LICENSE
 
-Copyright (c) 2026 AURELIAN OS Contributors
+Copyright (c) 2026 ARNAVJOSHIB. All rights reserved.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+IMPORTANT NOTICE — READ BEFORE USING THIS SOFTWARE
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+This software and its source code (the "Software") are the private property
+of the copyright holder. The Software is NOT open source and is NOT licensed
+for public use.
+
+WHAT YOU MAY NOT DO
+
+Without the prior written permission of the copyright holder, you may NOT:
+
+  1. Copy, reproduce, or distribute the Software or any portion of it,
+     in source or compiled form, by any means.
+  2. Use the Software, in whole or in part, for any personal, commercial,
+     educational, or production purpose.
+  3. Modify, adapt, translate, or create derivative works based on the
+     Software.
+  4. Merge, sublicense, rent, lease, loan, or sell the Software.
+  5. Remove, alter, or obscure any copyright, trademark, or proprietary
+     notice contained in or on the Software.
+  6. Reverse engineer, decompile, or disassemble the Software, except to
+     the extent such restriction is prohibited by applicable law.
+
+WHAT THIS REPOSITORY IS FOR
+
+This repository is made publicly visible for reference only: to showcase
+the work, to document the architecture, and to allow read-only browsing.
+Visibility of this repository grants NO license and NO permission to use,
+copy, or build upon the Software.
+
+PERMITTED USE
+
+Any use, copying, modification, or distribution of the Software requires
+the express prior written permission of the copyright holder. Requests for
+permission may be directed to the repository owner via GitHub
+(https://github.com/ARNAVJOSHIB).
+
+DISCLAIMER
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF
+OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE — to the extent any such use is authorized in writing.
+
+Copyright (c) 2026 ARNAVJOSHIB. All rights reserved.
