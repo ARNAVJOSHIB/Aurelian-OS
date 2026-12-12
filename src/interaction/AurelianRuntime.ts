@@ -74,7 +74,6 @@ import {
 
 import { KnowledgeEngine } from '../engines/knowledge/KnowledgeEngine.ts';
 import {
-    AddKnowledgeItemCommand,
     GetKnowledgeGraphQuery,
     KnowledgeEvents,
     SearchKnowledgeQuery
@@ -435,7 +434,6 @@ export class AurelianRuntime {
         }
 
         this.#subscribeEvents();
-        this.#wireCrossEngineWorkflows();
         this.#registerChronicles();
     }
 
@@ -452,6 +450,14 @@ export class AurelianRuntime {
     }
 
     async awaitReactions(): Promise<void> {
+        while (this.#pendingReactions.size > 0) {
+            await Promise.all(Array.from(this.#pendingReactions));
+        }
+        // Chronicle reactions run on their own queues; drain them too so a
+        // dispatched intent deterministically includes chronicle side effects.
+        for (const handle of this.#chronicleHandles) {
+            await handle.whenIdle();
+        }
         while (this.#pendingReactions.size > 0) {
             await Promise.all(Array.from(this.#pendingReactions));
         }
@@ -662,118 +668,6 @@ export class AurelianRuntime {
             recentEvents: this.getRecentEvents(),
             isolatedFailures: this.kernel.failures.recent()
         };
-    }
-
-    #enqueueReaction(fn: () => Promise<void>): void {
-        const task = Promise.resolve()
-            .then(fn)
-            .catch(err => {
-                this.kernel.failures.record('interaction:reaction', err);
-            })
-            .finally(() => {
-                this.#pendingReactions.delete(task);
-            });
-        this.#pendingReactions.add(task);
-    }
-
-    #wireCrossEngineWorkflows(): void {
-        this.#unsubscribers.push(
-            this.kernel.eventBus.subscribe(MissionEvents.TaskStatusUpdated, event => {
-                const payload = event.payload as { status?: string; title?: string };
-                if (payload?.status !== 'completed') return;
-                this.#enqueueReaction(async () => {
-                    if (this.kernel.state !== 'Ready' && this.kernel.state !== 'Running') return;
-                    await this.submitObservationIntent(
-                        {
-                            dimension: 'execution',
-                            signal: 'positive',
-                            intensity: 0.65,
-                            summary: `Completed task: ${payload.title ?? 'task'}`,
-                            source: 'workflow:mission-to-agency'
-                        },
-                        'interaction:workflow',
-                        false
-                    );
-                });
-            })
-        );
-
-        this.#unsubscribers.push(
-            this.kernel.eventBus.subscribe(AttentionEvents.FocusSessionCompleted, event => {
-                const payload = event.payload as { completedNaturally?: boolean; interruptions?: number };
-                this.#enqueueReaction(async () => {
-                    if (this.kernel.state !== 'Ready' && this.kernel.state !== 'Running') return;
-                    const good = payload.completedNaturally === true && (payload.interruptions ?? 0) <= 1;
-                    await this.submitObservationIntent(
-                        {
-                            dimension: 'attention',
-                            signal: good ? 'positive' : 'negative',
-                            intensity: good ? 0.7 : 0.6,
-                            summary: good
-                                ? 'Completed protected focus session'
-                                : `Interrupted focus session (${payload.interruptions ?? 0} interruptions)`,
-                            source: 'workflow:attention-to-agency'
-                        },
-                        'interaction:workflow',
-                        false
-                    );
-                });
-            })
-        );
-
-        this.#unsubscribers.push(
-            this.kernel.eventBus.subscribe(DecisionEvents.DecisionReviewed, event => {
-                const payload = event.payload as { qualityScore?: number };
-                this.#enqueueReaction(async () => {
-                    if (this.kernel.state !== 'Ready' && this.kernel.state !== 'Running') return;
-                    const score = payload.qualityScore ?? 0.5;
-                    await this.submitObservationIntent(
-                        {
-                            dimension: 'clarity',
-                            signal: score >= 0.6 ? 'positive' : 'negative',
-                            intensity: 0.6,
-                            summary: `Reviewed decision outcome (quality=${Math.round(score * 100)}%)`,
-                            source: 'workflow:decision-to-agency'
-                        },
-                        'interaction:workflow',
-                        false
-                    );
-                });
-            })
-        );
-
-        this.#unsubscribers.push(
-            this.kernel.eventBus.subscribe(ReflectionEvents.LessonPromotionRequested, event => {
-                const payload = event.payload as {
-                    reflectionId?: string;
-                    title?: string;
-                    content?: string;
-                    tags?: string[];
-                };
-                this.#enqueueReaction(async () => {
-                    if (this.kernel.state !== 'Ready' && this.kernel.state !== 'Running') return;
-                    await this.dispatchIntent(
-                        AddKnowledgeItemCommand,
-                        {
-                            title: payload.title ?? 'Reflected Lesson',
-                            kind: 'principle',
-                            content: payload.content ?? '',
-                            tags: payload.tags ?? ['reflection'],
-                            sourceId: payload.reflectionId
-                        },
-                        { source: 'interaction:workflow', correlationId: event.correlationId, awaitReactions: false }
-                    );
-                });
-            })
-        );
-
-        this.#unsubscribers.push(
-            this.kernel.eventBus.subscribe(ContextEvents.OperatingModeChanged, event => {
-                const payload = event.payload as { mode?: string };
-                const protect = payload.mode === 'Deep Work' || payload.mode === 'Focus Mode';
-                this.kernel.setAttentionPolicy({ deferBackground: protect });
-            })
-        );
     }
 
     #subscribeEvents(): void {

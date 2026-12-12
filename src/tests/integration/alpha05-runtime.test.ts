@@ -45,7 +45,7 @@ test('alpha 0.5 sqlite runtime and cross-engine workflows', async () => {
     try {
         assert.equal(runtime.kernel.state, 'Ready');
         assert.equal(runtime.kernel.getMetrics().registeredServices, 7);
-        assert.equal(runtime.kernel.getMetrics().registeredEngines, 7);
+        assert.equal(runtime.kernel.getMetrics().registeredEngines, 15);
 
         // 1. Context Operating Mode -> Kernel AttentionScheduler policy
         await runtime.dispatchIntent(SetOperatingModeCommand, { mode: 'Deep Work' });
